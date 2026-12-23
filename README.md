@@ -6,4 +6,4 @@ Mở `index.html` bằng trình duyệt, không cần cài đặt hay kết nố
 - `src/courses.json`: dữ liệu công khai của tenant, chụp ngày 23/12/2026.
 - `python3 build.py`: ghép lại `index.html` sau khi sửa.
 
-Tiến độ học và giá là dữ liệu mẫu. Prototype không gọi API và không thu thập thông tin đăng nhập.
+Giá, đơn hàng, suất học và tiến độ là dữ liệu mẫu. LMS chưa có thanh toán. Prototype không gọi API, không gửi email và không thu tiền.

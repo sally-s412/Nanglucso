@@ -18,5 +18,5 @@ dos=s('dossier.html').replace('/*TOKROWS*/',rows).replace('/*IC*/',ck).replace('
 A={k:uri(f) for k,f in dict(n4='n4.webp',n5='n5.webp',n7='n7.webp',n9='n9.webp',cf='cf.webp',logo='logo.webp',logod='logod.webp',cert='cert.webp',vi='vi.svg',ail='ai-l.svg',aid='ai-d.svg').items()}
 js=lambda o:json.dumps(o,ensure_ascii=False).replace('</','<\\/')
 h=s('index.src.html')
-for k,v in {'/*FONTS*/':fonts,'/*TOKENS*/':tok,'/*CSS*/':s('app.css'),'/*DOSSIER*/':dos,'/*COURSES*/':js(json.loads(s('courses.json'))),'/*ASSETS*/':js(A),'/*IG*/':(R/'assets/instagram.path').read_text().strip(),'/*JS*/':s('app.js')}.items():h=h.replace(k,v)
+for k,v in {'/*FONTS*/':fonts,'/*TOKENS*/':tok,'/*CSS*/':s('app.css'),'/*DOSSIER*/':dos,'/*COURSES*/':js(json.loads(s('courses.json'))),'/*ASSETS*/':js(A),'/*IG*/':(R/'assets/instagram.path').read_text().strip(),'/*JS*/':s('app.js').replace('/*SHOP*/',s('shop.js'))}.items():h=h.replace(k,v)
 (R/'index.html').write_text(h);print(len(h)//1024,'KB, tương phản nút',round(cr,2))
