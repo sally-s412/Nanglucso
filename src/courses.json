@@ -1,0 +1,230 @@
+[
+ {
+  "id": "cf",
+  "code": "",
+  "title": "The Only Way to Be Confident (Part 1)",
+  "rawTitle": "The Only Way to Be Confident (Part 1)",
+  "outcomes": [],
+  "ext": [],
+  "overview": [],
+  "level": "Intermediate",
+  "price": null,
+  "cert": false,
+  "duration": null,
+  "start": "2026-12-14",
+  "end": "2026-12-26",
+  "updated": "2026-12-14",
+  "rating": 0,
+  "reviews": 0,
+  "sections": [
+   {
+    "title": "The Only Way to Be Confident",
+    "lessons": [
+     {
+      "id": 790,
+      "title": "Part 1: The Confidence Conundrum",
+      "type": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n5",
+  "code": "N5",
+  "title": "Làm việc số từ xa và văn hóa số nơi làm việc",
+  "rawTitle": "N5_Làm việc số từ xa và văn hóa số nơi làm việc",
+  "outcomes": [
+   "Tham gia cuộc họp trực tuyến, chia sẻ màn hình và ghi biên bản với các nội dung, nhiệm vụ đã thống nhất.",
+   "Trao đổi trong nhóm chat công việc rõ ràng, phù hợp và tuân thủ quy tắc chung.",
+   "Sử dụng bảng công việc nhóm để tạo nhiệm vụ, phân công, đặt thời hạn và theo dõi tiến độ.",
+   "Lựa chọn cách ứng xử phù hợp với khách hàng, đồng nghiệp trong các tình huống giao tiếp số và khác biệt văn hóa.",
+   "Xây dựng CV số, hồ sơ nghề nghiệp có sản phẩm minh chứng; thiết lập quyền riêng tư và quản lý dấu vết số."
+  ],
+  "ext": [
+   "Lập kế hoạch điều phối nhóm, theo dõi tiến độ, góp ý cách ứng xử và hướng dẫn thành viên mới thực hiện quy tắc nhóm."
+  ],
+  "overview": [
+   "Khi họp trực tuyến, trao đổi trong nhóm chat hay cùng thực hiện một nhiệm vụ từ xa, bạn cần làm gì để phối hợp hiệu quả và thể hiện sự chuyên nghiệp? Khóa học Làm việc nhóm từ xa và văn hóa số nơi làm việc giúp bạn rèn luyện cách giao tiếp, tổ chức công việc và xây dựng hình ảnh cá nhân trong môi trường số.",
+   "Bạn sẽ học cách tham gia cuộc họp trực tuyến, chia sẻ màn hình, ghi biên bản và tuân thủ quy tắc nhóm chat công việc. Với bảng công việc nhóm, bạn sẽ thực hành tạo nhiệm vụ, phân công, đặt thời hạn và cập nhật tiến độ để cùng hoàn thành công việc đúng hẹn. Khóa học cũng hướng dẫn cách ứng xử với khách hàng, đồng nghiệp trong những tình huống như nhận đánh giá tiêu cực, tin nhắn ngoài giờ và khác biệt văn hóa.",
+   "Bên cạnh đó, bạn sẽ tìm hiểu cách xây dựng CV số, giới thiệu sản phẩm tay nghề và quản lý quyền riêng tư, dấu vết số của mình. Khóa học phù hợp với học sinh trung cấp và sinh viên cao đẳng. Với hệ cao đẳng, phần mở rộng giúp bạn thực hành điều phối nhóm, góp ý cho thành viên và hướng dẫn người mới thực hiện quy tắc chung."
+  ],
+  "level": "Intermediate",
+  "price": null,
+  "cert": false,
+  "duration": null,
+  "start": "2026-12-09",
+  "end": "2027-07-31",
+  "updated": "2026-12-09",
+  "rating": 0,
+  "reviews": 0,
+  "sections": [
+   {
+    "title": "Ứng xử với khách và đồng nghiệp",
+    "lessons": [
+     {
+      "id": 784,
+      "title": "Ứng xử với khách và đồng nghiệp",
+      "type": "video"
+     }
+    ]
+   },
+   {
+    "title": "CV số và danh tính số",
+    "lessons": [
+     {
+      "id": 786,
+      "title": "CV số và danh tính số",
+      "type": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n9",
+  "code": "N9",
+  "title": "Tự động hóa việc lặp lại",
+  "rawTitle": "N9_Tự động hóa việc lặp lại",
+  "outcomes": [
+   "Tạo biểu mẫu trực tuyến với kiểu câu hỏi và điều kiện kiểm tra dữ liệu phù hợp.",
+   "Liên kết biểu mẫu với bảng tính để lưu trữ, theo dõi và xử lý thông tin.",
+   "Sử dụng công thức, định dạng có điều kiện và thao tác tự động đơn giản trong bảng tính.",
+   "Chạy thử nhiều lần, kiểm tra kết quả và điều chỉnh lỗi để quy trình hoạt động đúng."
+  ],
+  "ext": [
+   "Kết nối ứng dụng bằng công cụ không cần lập trình; thiết lập điều kiện kích hoạt, hành động và xử lý lỗi của luồng tự động.",
+   "Xây dựng quy trình tự gửi thông báo, ước tính thời gian tiết kiệm và viết hướng dẫn sử dụng."
+  ],
+  "overview": [
+   "Nhập dữ liệu, tổng hợp yêu cầu hay gửi thông báo là những công việc thường phải làm nhiều lần. Khóa học Tự động hóa việc lặp lại giúp bạn sử dụng các công cụ số để giảm thao tác thủ công, hạn chế sai sót và tiết kiệm thời gian trong học tập, công việc.",
+   "Bạn sẽ bắt đầu bằng việc tạo biểu mẫu trực tuyến để tiếp nhận yêu cầu, chọn kiểu câu hỏi phù hợp, kiểm tra dữ liệu nhập và liên kết kết quả với bảng tính. Tiếp đó, bạn sẽ tìm hiểu cách sử dụng công thức, định dạng có điều kiện và các thao tác tự động đơn giản để xử lý dữ liệu nhất quán hơn.",
+   "Thông qua các bài thực hành, bạn sẽ học cách chạy thử, kiểm tra kết quả và điều chỉnh để công cụ hoạt động đúng. Khóa học phù hợp với học sinh trung cấp và sinh viên cao đẳng. Với hệ cao đẳng, phần mở rộng hướng dẫn kết nối ứng dụng bằng công cụ không cần lập trình, xây dựng quy trình tự gửi thông báo và ước tính thời gian tiết kiệm sau khi tự động hóa."
+  ],
+  "level": "Intermediate",
+  "price": null,
+  "cert": false,
+  "duration": null,
+  "start": "2026-12-09",
+  "end": "2027-07-31",
+  "updated": "2026-12-09",
+  "rating": 0,
+  "reviews": 0,
+  "sections": [
+   {
+    "title": "Cách tạo Biểu mẫu trực tuyến",
+    "lessons": [
+     {
+      "id": 783,
+      "title": "Cách tạo Biểu mẫu trực tuyến",
+      "type": "video"
+     }
+    ]
+   },
+   {
+    "title": "Tự động hóa với công cụ không cần lập trình",
+    "lessons": [
+     {
+      "id": 787,
+      "title": "Tự động hóa với công cụ không cần lập trình",
+      "type": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n4",
+  "code": "N4",
+  "title": "Tìm đúng thông tin nghề",
+  "rawTitle": "N4_Tìm đúng thông tin nghề",
+  "outcomes": [
+   "Xác định thông tin cần tìm và xây dựng cách tìm kiếm phù hợp với một vấn đề nghề nghiệp.",
+   "Sử dụng từ khóa, toán tử tìm kiếm và mã thiết bị để tìm tài liệu kỹ thuật từ nguồn chính thống.",
+   "Đánh giá độ tin cậy và mức độ phù hợp của trang web, tài liệu, video hướng dẫn dựa trên các tiêu chí cụ thể.",
+   "Đối chiếu hướng dẫn với tài liệu hãng, nhận diện điểm chưa có căn cứ hoặc có nguy cơ mất an toàn.",
+   "Nhận diện dấu hiệu tuyển dụng giả; kiểm tra thông tin doanh nghiệp, mã số thuế và địa chỉ để hỗ trợ xác minh tin tuyển dụng."
+  ],
+  "ext": [
+   "So sánh các nguồn thông tin và hướng dẫn bạn học sử dụng bộ tiêu chí đánh giá nguồn."
+  ],
+  "overview": [
+   "Khi cần tìm tài liệu kỹ thuật, làm theo một video hướng dẫn hay ứng tuyển việc làm, làm sao để biết thông tin nào đáng tin? Khóa học Tìm đúng thông tin nghề giúp bạn tìm kiếm có mục đích, kiểm tra nguồn và lựa chọn thông tin phù hợp với việc học, thực hành nghề và tìm việc.",
+   "Bạn sẽ học cách chọn từ khóa, kết hợp điều kiện tìm kiếm và tra cứu theo mã thiết bị để tìm tài liệu từ hãng hoặc nguồn chính thống. Tiếp đó, bạn sẽ đánh giá trang web, video hướng dẫn dựa trên tác giả, thời điểm cập nhật, mức độ phù hợp với tài liệu hãng và tính an toàn của quy trình. Khóa học cũng giúp bạn nhận diện dấu hiệu tuyển dụng giả và kiểm tra thông tin doanh nghiệp trước khi tiếp tục ứng tuyển.",
+   "Thông qua các bài tập và tình huống thực tế, bạn sẽ luyện thói quen đối chiếu bằng chứng trước khi làm theo hoặc đưa ra quyết định. Khóa học phù hợp với học sinh trung cấp và sinh viên cao đẳng; hệ cao đẳng có thêm hoạt động so sánh nguồn và hướng dẫn bạn học sử dụng bộ tiêu chí đánh giá."
+  ],
+  "level": "Intermediate",
+  "price": null,
+  "cert": false,
+  "duration": null,
+  "start": "2026-12-09",
+  "end": "2027-07-31",
+  "updated": "2026-12-09",
+  "rating": 0,
+  "reviews": 0,
+  "sections": [
+   {
+    "title": "Cách tìm đúng tài liệu kỹ thuật và đánh giá nguồn và video hướng dẫn",
+    "lessons": [
+     {
+      "id": 781,
+      "title": "Cách tìm đúng tài liệu kỹ thuật và đánh giá nguồn và video hướng dẫn",
+      "type": "interactive"
+     }
+    ]
+   },
+   {
+    "title": "Cách xác minh lời mời tuyển dụng thật/giả",
+    "lessons": [
+     {
+      "id": 782,
+      "title": "Cách xác minh lời mời tuyển dụng thật/giả",
+      "type": "interactive"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n7",
+  "code": "N7",
+  "title": "AI trợ lý nghề",
+  "rawTitle": "N7_AI trợ lý nghề",
+  "outcomes": [
+   "Nhận biết khả năng, giới hạn và rủi ro của AI trong các tình huống nghề nghiệp.",
+   "Viết câu lệnh theo cấu trúc vai trò – nhiệm vụ – định dạng, bổ sung ngữ cảnh, yêu cầu hỏi lại và nêu nguồn khi cần.",
+   "Sử dụng AI hỗ trợ đọc ảnh, sơ đồ và soạn quy trình; kiểm tra kết quả bằng tài liệu kỹ thuật hoặc nguồn phù hợp.",
+   "Phát hiện, sửa lỗi trong đầu ra của AI và ghi nhật ký lỗi để rút kinh nghiệm.",
+   "Bảo vệ thông tin nhạy cảm, minh bạch việc sử dụng AI và xây dựng thư viện câu lệnh nghề đã thử nghiệm, kiểm tra."
+  ],
+  "ext": [
+   "So sánh công cụ AI cho cùng một nhiệm vụ, xây dựng quy tắc sử dụng và hướng dẫn bạn học dùng AI an toàn."
+  ],
+  "overview": [
+   "AI có thể hỗ trợ bạn học nghề và xử lý công việc hằng ngày như thế nào? Khóa học AI trợ lý nghề giúp bạn khám phá khả năng, giới hạn của AI và cách sử dụng công cụ này phù hợp với từng nhiệm vụ.",
+   "Thông qua các ví dụ và tình huống nghề nghiệp, bạn sẽ học cách viết câu lệnh rõ ràng, cung cấp ngữ cảnh, yêu cầu AI hỏi lại khi thiếu thông tin và nêu nguồn để kiểm tra. Bạn cũng sẽ tìm hiểu cách dùng AI hỗ trợ đọc ảnh, sơ đồ và soạn quy trình, đồng thời đối chiếu kết quả với tài liệu kỹ thuật để phát hiện, sửa lỗi.",
+   "Khóa học hướng dẫn bạn bảo vệ dữ liệu, minh bạch khi sử dụng AI và ghi lại những lỗi đã gặp để cải thiện cách làm. Từ đó, bạn từng bước xây dựng thư viện câu lệnh phục vụ việc học và công việc của mình. Với hệ cao đẳng, phần mở rộng giúp bạn so sánh công cụ và hướng dẫn người khác sử dụng AI an toàn."
+  ],
+  "level": "Intermediate",
+  "price": null,
+  "cert": false,
+  "duration": null,
+  "start": "2026-12-09",
+  "end": "2027-07-31",
+  "updated": "2026-12-09",
+  "rating": 5,
+  "reviews": 1,
+  "sections": [
+   {
+    "title": "Câu lệnh-vai trò-nhiệm vụ-định dạng",
+    "lessons": [
+     {
+      "id": 780,
+      "title": "Câu lệnh-vai trò-nhiệm vụ-định dạng",
+      "type": "video"
+     }
+    ]
+   }
+  ]
+ }
+]
