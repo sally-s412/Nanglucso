@@ -3,10 +3,10 @@
 <nav class="idx"><a class="lk" href="#dossier" data-j="d1">Chưa định nghĩa</a><a class="lk" href="#dossier" data-j="d8">Luồng mua</a><a class="lk" href="#dossier" data-j="d9">Quản trị</a><a class="lk" href="#dossier" data-j="d2">AS-IS và TO-BE</a><a class="lk" href="#dossier" data-j="d3">Kiểm kê Design System</a><a class="lk" href="#dossier" data-j="d4">Ma trận tái sử dụng</a><a class="lk" href="#dossier" data-j="d5">Token</a><a class="lk" href="#dossier" data-j="d6">Có sẵn hay cần làm</a><a class="lk" href="#dossier" data-j="d7">Tiêu chí nghiệm thu</a></nav>
 
 <h2 id="d0">Đã chốt</h2>
-<ul class="ck"><li>/*IC*/<span>Cá nhân và tổ chức (doanh nghiệp, trường học, trung tâm) đều mua được.</span></li><li>/*IC*/<span>Đợt đầu chỉ có chuyển khoản, qua số tài khoản hoặc mã QR, và báo giá. Không có cổng trực tuyến.</span></li><li>/*IC*/<span>Nhận báo giá chỉ hiện ở khóa không có giá niêm yết, và chỉ dành cho tổ chức. Khóa có giá thì mua thẳng.</span></li><li>/*IC*/<span>Phần quản trị nằm trong site admin của LMS. LMS và Năng lực số dùng chung một bộ màn admin.</span></li><li>/*IC*/<span>Quản trị viên có toàn quyền: xác nhận tiền, gửi hóa đơn, sửa tài khoản nhận tiền, lập báo giá, đặt giá và hủy đơn. Kế toán chỉ làm ba việc đầu. Mỗi lần xác nhận đều ghi tên vai trò và thời điểm.</span></li><li>/*IC*/<span>Mã QR có sẵn tài khoản nhận và số tiền, nên không có bước nhập số tiền hay xử lý chuyển thiếu, thừa.</span></li><li>/*IC*/<span>Giá hiển thị đã bao gồm thuế.</span></li><li>/*IC*/<span>Người đã có tài khoản không phải điền lại thông tin. Cá nhân không điền gì, tổ chức chỉ điền một lần.</span></li><li>/*IC*/<span>Năng lực số dùng logo chữ N riêng, có bản sáng và bản tối. Logo này có ở sidebar quản trị và trên chứng chỉ, tên đơn vị cấp vẫn là SotaTek Education.</span></li><li>/*IC*/<span>Khóa có chứng chỉ. Khóa học và danh mục hiện tại chỉ để mô phỏng. Bật “24 khóa học” để xem khi có nhiều khóa.</span></li></ul>
+<ul class="ck"><li>/*IC*/<span>Cá nhân và tổ chức (doanh nghiệp, trường học, trung tâm) đều mua được.</span></li><li>/*IC*/<span>Đợt đầu chỉ có chuyển khoản, qua số tài khoản hoặc mã QR, và báo giá. Không có cổng trực tuyến.</span></li><li>/*IC*/<span>Nhận báo giá chỉ hiện ở khóa không có giá niêm yết, và chỉ dành cho tổ chức. Khóa có giá thì mua thẳng.</span></li><li>/*IC*/<span>Phần quản trị nằm trong site admin của LMS. LMS và Năng lực số dùng chung một bộ màn admin.</span></li><li>/*IC*/<span>Quản trị viên có toàn quyền: xác nhận tiền, gửi hóa đơn, sửa tài khoản nhận tiền, lập báo giá, đặt giá và hủy đơn. Kế toán chỉ làm ba việc đầu. Mỗi lần xác nhận đều ghi tên vai trò và thời điểm.</span></li><li>/*IC*/<span>Mã QR có sẵn tài khoản nhận và số tiền, nên không có bước nhập số tiền hay xử lý chuyển thiếu, thừa.</span></li><li>/*IC*/<span>Giá hiển thị đã bao gồm thuế.</span></li><li>/*IC*/<span>Người đã có tài khoản không phải điền lại thông tin. Cá nhân không điền gì, tổ chức chỉ điền một lần.</span></li><li>/*IC*/<span>Năng lực số dùng logo chữ N riêng, có bản sáng và bản tối. Logo này có ở sidebar quản trị và trên chứng chỉ, tên đơn vị cấp vẫn là SotaTek Education.</span></li><li>/*IC*/<span>Khóa có chứng chỉ. Khóa học và danh mục hiện tại chỉ để mô phỏng. Bật “24 khóa học” để xem khi có nhiều khóa.</span></li><li>/*IC*/<span>Chỉ bán khóa học. Chưa thu lệ phí thi, trên cả Năng lực số lẫn LMS.</span></li><li>/*IC*/<span>Người mua xem lại được bài đã mua, kể cả khi khóa đã qua ngày kết thúc.</span></li><li>/*IC*/<span>Người học của tổ chức dùng được email công việc hoặc email cá nhân.</span></li><li>/*IC*/<span>Tenant sắp hết tài khoản thì cảnh báo quản trị viên, không chặn đơn.</span></li></ul>
 <h2 id="d1">Chưa định nghĩa</h2><p>Các điểm này chưa chặn việc thiết kế. Bảng ghi rõ prototype đang tạm giả định gì để đội dự án không hiểu nhầm là quy định.</p>
 <div class="sc"><table><tr><th>Điểm mở</th><th>Prototype đang làm</th><th>Ảnh hưởng nếu đổi</th></tr>
-<tr><td>Hạn dùng của suất học</td><td>Không hiển thị hạn</td><td>Thêm một dòng ngày hết hạn ở ô mua, đơn hàng và trang suất học</td></tr>
+<tr><td>Hạn cấp suất học chưa dùng</td><td>Không hiển thị hạn</td><td>Thêm một dòng ngày hết hạn ở ô mua, đơn hàng và trang suất học</td></tr>
 <tr><td>Thu hồi suất học</td><td>Chỉ thu hồi được suất ở trạng thái “Đã mời”</td><td>Ẩn nút, hoặc mở cho cả người đang học</td></tr>
 <tr><td>Hoàn tiền</td><td>Không nhắc tới ở bất kỳ màn nào</td><td>Thêm trạng thái đơn “Đã hoàn tiền” và nút yêu cầu</td></tr>
 <tr><td>Số người quản lý của một tổ chức</td><td>Một người, là tài khoản đặt mua</td><td>Thêm màn mời người quản lý và phân quyền</td></tr>
@@ -30,20 +30,12 @@
 <div class="sc"><table><tr><th>Luồng LMS hiện có</th><th>Trong Figma</th><th>Mua khóa học nối vào thế nào</th></tr>
 <tr><td>Tài khoản</td><td>Đăng ký hoặc đăng nhập Google, rồi popup Hoàn tất hồ sơ: họ tên, điện thoại, ngày sinh, trường hoặc công ty <code>1130:2860</code></td><td>Cá nhân mua không phải nhập lại. Người được mời chưa có tài khoản đi qua đúng các bước này rồi mới vào khóa</td></tr>
 <tr><td>Tạo khóa</td><td>Loại Công khai hoặc Riêng tư, danh mục, trình độ, ngày bắt đầu và kết thúc bắt buộc, giảng viên, chứng chỉ <code>867:32499</code></td><td>Card Giá bán nằm trong form này. Đề xuất chỉ bán khóa Công khai</td></tr>
-<tr><td>Ghi danh</td><td>Admin thêm từng học viên hoặc nhập file .csv, .xlsx. Form thêm học viên giới hạn tên miền email và không nhận email của giảng viên, quản trị viên</td><td>Đơn đã thanh toán tự ghi danh thay cho thao tác tay. Người học hiện trong tab Học viên như bình thường. Ghi danh tay vẫn giữ</td></tr>
+<tr><td>Ghi danh</td><td>Admin thêm từng học viên hoặc nhập file .csv, .xlsx. Form thêm học viên giới hạn tên miền email và không nhận email của giảng viên, quản trị viên</td><td>Đơn đã thanh toán tự ghi danh thay cho thao tác tay. Người học hiện trong tab Học viên như bình thường. Người có suất học dùng email nào cũng được, nên bỏ giới hạn tên miền cho họ. Ghi danh tay vẫn giữ</td></tr>
 <tr><td>Học</td><td>Bài đọc, video, quiz có số lần làm tối đa, phản hồi, điểm danh</td><td>Không đổi</td></tr>
 <tr><td>Chứng chỉ</td><td>Mỗi khóa chọn mẫu và cách cấp: Tự động hoặc Thủ công theo ngày</td><td>Học xong chưa chắc đã có chứng chỉ. Màn Suất học tách “Đã hoàn thành” và “Đã có chứng chỉ”</td></tr>
-<tr><td>Thi</td><td>Ngân hàng câu hỏi, đề thi theo ma trận, ca thi, gán thí sinh, chấm và phúc khảo. Học viên tự đăng ký ca thi <code>1458:44380</code></td><td>Form đăng ký ghi “Lệ phí: Thanh toán ở bước tiếp theo”, nhưng bước đó chưa có màn. Xem mục cần quyết bên dưới</td></tr>
+<tr><td>Thi</td><td>Ngân hàng câu hỏi, đề thi theo ma trận, ca thi, gán thí sinh, chấm và phúc khảo. Học viên tự đăng ký ca thi <code>1458:44380</code></td><td>Không đổi, vì hiện chưa thu lệ phí thi. Dòng “Lệ phí: Thanh toán ở bước tiếp theo” trong form này nên ẩn đi</td></tr>
 <tr><td>Sự kiện học tập</td><td>Đăng ký công khai, admin gán tay, hoặc cả hai. Không có phí</td><td>Không liên quan tới mua khóa</td></tr>
-<tr><td>Tenant</td><td>Giới hạn số tài khoản. Vai trò trong màn tenant: ADMIN, STUDENT, GUEST</td><td>Mỗi người được mời có thể chiếm một tài khoản của tenant. Kế toán là vai trò mới</td></tr></table></div>
-<h3 class="h3">Cần quyết vì luồng LMS chưa trả lời</h3>
-<ul class="ck">
-<li>/*IC*/<span><b>Lệ phí thi.</b> Nếu Năng lực số có thu, có thể dùng lại màn Chuyển khoản và Đơn hàng. Cần biết mức phí đặt ở đâu và giữ chỗ bao lâu khi chưa trả tiền.</span></li>
-<li>/*IC*/<span><b>Ngày kết thúc khóa.</b> Trường này bắt buộc trong form khóa học. Cần biết người mua có học tiếp được sau ngày đó không.</span></li>
-<li>/*IC*/<span><b>Tên miền email.</b> Người học của tổ chức mua dùng email riêng, nên giới hạn tên miền cần nới cho người có suất học.</span></li>
-<li>/*IC*/<span><b>Giới hạn tài khoản.</b> Cần kiểm tra số tài khoản còn lại trước khi xác nhận đơn nhiều suất.</span></li>
-</ul>
-
+<tr><td>Tenant</td><td>Giới hạn số tài khoản. Vai trò trong màn tenant: ADMIN, STUDENT, GUEST</td><td>Người được mời có thể chiếm một tài khoản. Đơn nhiều suất hơn số tài khoản trống thì admin thấy cảnh báo, vẫn xác nhận được. Kế toán là vai trò mới</td></tr></table></div>
 <h2 id="d9">Quản trị bán hàng trong site admin</h2>
 <p>Thêm một nhóm menu “Bán hàng” vào sidebar hiện có và một card vào form khóa học. Các màn admin khác giữ nguyên. Kế toán chỉ thấy nhóm Bán hàng. Prototype nối hai phía: xác nhận tiền ở admin thì khóa mở bên người mua.</p>
 <div class="sc"><table><tr><th>Màn</th><th>Việc làm được</th><th>Dựng từ Figma</th><th>Loại</th></tr>
@@ -65,6 +57,8 @@
 <tr><td>Báo giá</td><td>Đơn giá theo khóa, hạn hiệu lực, file đính kèm, lần gửi, phản hồi của khách</td><td>1</td></tr>
 <tr><td>Hồ sơ tổ chức</td><td>Tên, mã số thuế, địa chỉ, email nhận hóa đơn, gắn với tài khoản</td><td>1</td></tr>
 <tr><td>Suất học</td><td>Số suất theo khóa và tổ chức, email được cấp, trạng thái, mã kích hoạt</td><td>1</td></tr>
+<tr><td>Quyền xem lại</td><td>Người có đơn đã thanh toán vẫn mở được bài sau ngày kết thúc khóa</td><td>1</td></tr>
+<tr><td>Cảnh báo tài khoản</td><td>Số tài khoản tối đa và đang dùng của tenant, đọc khi mở đơn nhiều suất</td><td>1</td></tr>
 <tr><td>Email</td><td>Xác nhận đơn, đã nhận tiền, lời mời học, báo giá</td><td>1</td></tr>
 <tr><td>Hóa đơn điện tử tự động</td><td>Kết nối nhà cung cấp</td><td>2</td></tr></table></div>
 
@@ -112,10 +106,11 @@
 <tr><td>Đơn hàng, Suất học</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td>Card, Tag, Progress, Modal</td><td>Trên mobile, mỗi dòng thành một khối</td></tr>
 <tr><td>Chứng chỉ của tôi, Chi tiết chứng chỉ</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>442:48330</code> <code>442:48383</code></td><td>Giữ nguyên, thêm lối vào từ popup hoàn thành</td></tr>
 <tr><td>Footer, Gia sư Bit</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>298:2362</code> <code>474:153217</code></td><td>Đổi liên kết theo tenant</td></tr></table></div>
-<h3 class="h3">Bảy phần EXTEND và lý do</h3>
+<h3 class="h3">Tám phần EXTEND và lý do</h3>
 <div class="sc"><table><tr><th>Phần mở rộng</th><th>Vì sao không dùng được cái có sẵn</th><th>Giữ an toàn cho tenant khác</th></tr>
 <tr><td><b>Course card biến thể ngang</b></td><td>Một nhóm chỉ có một khóa. Một thẻ dọc trong lưới bốn cột để trống ba phần tư màn hình</td><td>Thêm thuộc tính <code>orientation</code>, mặc định là dọc</td></tr>
 <tr><td><b>Dòng lý do gợi ý trên Course card</b></td><td>Người học cần biết vì sao khóa được gợi ý</td><td>Nội dung tùy chọn, không truyền thì không hiện</td></tr>
+<tr><td><b>Cảnh báo giới hạn tài khoản</b></td><td>Khối ghi chú có sẵn chỉ có màu thông tin. Bản này đổi sang token cảnh báo</td><td>Chỉ hiện với quản trị viên, khi số suất nhiều hơn số tài khoản trống</td></tr>
 <tr><td><b>Khối giá</b></td><td>Không tìm thấy mẫu nào trong Figma</td><td>Chỉ hiện khi <code>price</code> có giá trị</td></tr>
 <tr><td><b>Bộ chọn số lượng</b></td><td>Mua theo suất cần tăng giảm và gõ số. Input hiện chỉ có dạng chữ và danh sách chọn</td><td>Component mới, chỉ dùng ở luồng mua</td></tr>
 <tr><td><b>Khối chuyển khoản</b></td><td>Không có mẫu nào hiển thị thông tin chuyển khoản</td><td>Chỉ hiện khi tenant cấu hình tài khoản nhận tiền</td></tr>
