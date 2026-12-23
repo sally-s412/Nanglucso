@@ -44,7 +44,7 @@ const LV={Introductory:'Cơ bản',Intermediate:'Trung cấp',Advanced:'Nâng ca
 const dm=s=>s.split('-').reverse().join('/');
 
 const cat=()=>S.many?[...REAL,...FAKE]:REAL,vnd=(n,z)=>n?(+n).toLocaleString('vi-VN')+' ₫':z||(n===null?'Theo báo giá':'Miễn phí');
-const S={login:false,many:false,pg:1,qty:{},done:{},enr:new Set(),tab:'all',chip:'all',q:'',sort:'new',seg:'ov'};
+const S={mc:'',login:false,many:false,pg:1,qty:{},done:{},enr:new Set(),tab:'all',chip:'all',q:'',sort:'new',seg:'ov'};
 const lessons=c=>c.sections.flatMap(s=>s.lessons);
 const pct=c=>{const l=lessons(c);return l.length?Math.round(l.filter(x=>S.done[x.id]).length/l.length*100):0};
 const isE=c=>S.login&&S.enr.has(c.id);
@@ -60,7 +60,7 @@ function card(c,why){const e=isE(c),p=pct(c);return `<article class="cc" data-k=
 function wide(c){return `<article class="cc h" data-k="EXTEND · Course card biến thể ngang">${cover(c)}<div class="bd"><div class="row"><span class="tag">${grp(c.id)}</span><span class="m c">${c.sections.length} phần học · ${LV[c.level]}</span>${star(c)}</div><h3 class="h2"><a href="#course-${c.id}">${c.title}</a></h3><ul class="ck">${c.outcomes.slice(0,3).map(o=>`<li>${ic('checkc')}<span>${o}</span></li>`).join('')}</ul><div class="row" style="gap:8px">${pr(c)}<span class="lk" style="margin-left:auto">Xem khóa học ${ic('right','s')}</span></div></div></article>`}
 
 function header(cur){const n=[['courses','Khóa học'],['paths','Lộ trình'],['schools','Cho tổ chức']];if(S.login)n.splice(1,0,['my','Khóa học của tôi']);
-return `<header class="hd" data-k="REUSE · Header"><div class="w"><a class="logo" href="#home" aria-label="Năng lực số, trang chủ" data-k="RECONFIGURE · logo tenant"><img class="lg-l" src="${A.logo}" alt="SotaTek Edu"><img class="lg-d" src="${A.logod}" alt="SotaTek Edu"><span>Năng lực số</span></a>
+return `<header class="hd" data-k="REUSE · Header"><div class="w"><a class="logo" href="#home" aria-label="Năng lực số, trang chủ" data-k="RECONFIGURE · Tên tenant">${S.mc?`<img src="${A['m'+S.mc]}" alt="">`:''}<span>Năng lực số</span></a>
 <form class="inp" data-f="q" role="search">${ic('search')}<input name="q" aria-label="Tìm khóa học" placeholder="Tìm khóa học" value="${esc(S.q)}"></form>
 <nav aria-label="Chính">${n.map(([h,t])=>`<a href="#${h}" ${cur===h?'aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <div class="ctl"><button class="ib on-s" data-a="find" aria-label="Tìm kiếm">${ic('search')}</button><button class="ib" data-a="theme" aria-label="Đổi giao diện sáng/tối">${ic(app.classList.contains('dark')?'moon':'sun')}</button><a class="ib ca" href="#cart" aria-label="Giỏ hàng, ${S.cart.length} khóa" data-k="EXTEND · Icon giỏ hàng">${ic('cart')}${S.cart.length?`<i>${S.cart.length}</i>`:''}</a><button class="ib lang" data-a="lang" aria-label="Ngôn ngữ: Tiếng Việt"><img src="${A.vi}" width="24" height="24" alt=""></button>

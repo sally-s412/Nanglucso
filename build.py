@@ -14,8 +14,8 @@ rows=''.join(f'<tr><td><code>{n}</code></td><td><code>--{n.replace("/","-")}</co
 ck='<svg class="i s" style="color:var(--icon-muted);margin-top:4px" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18L15 12L9 6"/></svg>'
 resp=(R/'src/resp.txt').read_text().strip() if (R/'src/resp.txt').exists() else 'Chưa kiểm'
 img=lambda f:uri(f) if (R/'assets'/f).exists() else ''
-dos=s('dossier.html').replace('/*TOKROWS*/',rows).replace('/*IC*/',ck).replace('/*CR*/',f'{cr:.2f}'.replace('.',',')).replace('/*RESP*/',resp).replace('/*ASIS_HOME*/',img('as-is-home.jpg')).replace('/*TOBE_HOME*/',img('to-be-home.jpg'))
-A={k:uri(f) for k,f in dict(n4='n4.webp',n5='n5.webp',n7='n7.webp',n9='n9.webp',cf='cf.webp',logo='logo.webp',logod='logod.webp',cert='cert.webp',vi='vi.svg',ail='ai-l.svg',aid='ai-d.svg').items()}
+dos=s('dossier.html').replace('/*TOKROWS*/',rows).replace('/*IC*/',ck).replace('/*CR*/',f'{cr:.2f}'.replace('.',',')).replace('/*RESP*/',resp).replace('/*M_DOM*/',img('mascot-dom-dom.svg')).replace('/*M_NGHE*/',img('mascot-nghe.svg')).replace('/*M_NAC*/',img('mascot-nac.svg')).replace('/*M_TRO*/',img('mascot-tro.svg')).replace('/*M_N*/',img('logo-chu-n.svg')).replace('/*M_MAM*/',img('logo-mam-so.svg')).replace('/*ASIS_HOME*/',img('as-is-home.jpg')).replace('/*TOBE_HOME*/',img('to-be-home.jpg'))
+A={k:uri(f) for k,f in dict(n4='n4.webp',n5='n5.webp',n7='n7.webp',n9='n9.webp',cf='cf.webp',logo='logo.webp',logod='logod.webp',cert='cert.webp',vi='vi.svg',ail='ai-l.svg',aid='ai-d.svg',mdom='mascot-dom-dom-mark.svg',mnghe='mascot-nghe-mark.svg',mnac='mascot-nac-mark.svg',mtro='mascot-tro-mark.svg',mn='logo-chu-n.svg',mmam='logo-mam-so.svg').items()}
 js=lambda o:json.dumps(o,ensure_ascii=False).replace('</','<\\/')
 h=s('index.src.html')
 for k,v in {'/*FONTS*/':fonts,'/*TOKENS*/':tok,'/*CSS*/':s('app.css'),'/*DOSSIER*/':dos,'/*COURSES*/':js(json.loads(s('courses.json'))),'/*ASSETS*/':js(A),'/*IG*/':(R/'assets/instagram.path').read_text().strip(),'/*JS*/':s('app.js').replace('/*SHOP*/',s('shop.js')).replace('/*ADMIN*/',s('admin.js'))}.items():h=h.replace(k,v)

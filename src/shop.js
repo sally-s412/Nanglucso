@@ -63,7 +63,7 @@ function grab(f){const d=Object.fromEntries(new FormData(f));S.method=d.method||
 function place(o){const I=o.items.map(x=>x.id);if(!S.now)S.cart=S.cart.filter(x=>!I.includes(x.id));S.now=null}
 document.addEventListener('change',e=>{const f=e.target.closest('form[data-f=co]');if(f&&/^(type|method)$/.test(e.target.name)){grab(f);const y=scrollY,n=e.target.name,v=e.target.value;render();scrollTo({top:y,behavior:'instant'});$(`[name=${n}][value=${v}]`).focus({preventScroll:true})}
  if(e.target.dataset.q){const q=Math.max(1,Math.min(9999,parseInt(e.target.value)||1));setQ(e.target.dataset.q,e.target.dataset.id,q)}
- if(e.target.id==='scr'){seed(e.target.value);go(e.target.value)}if(e.target.id==='ssel'){S.sc=e.target.value;render()}});
+ if(e.target.id==='scr'){seed(e.target.value);go(e.target.value)}if(e.target.id==='mc'){S.mc=e.target.value;render()}if(e.target.id==='ssel'){S.sc=e.target.value;render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b){S.who=b.dataset.who;S.forc=null;const y=scrollY;render();scrollTo({top:y,behavior:'instant'});$(`[data-who=${S.who}]`)?.focus({preventScroll:true})}});
 function setQ(a,id,q){if(a==='qty')S.qty[id]=q;else S.cart.find(x=>x.id===id).q=q;const y=scrollY;render();scrollTo({top:y,behavior:'instant'})}
 
