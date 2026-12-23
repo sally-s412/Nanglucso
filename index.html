@@ -448,11 +448,12 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
 
 /* ===== Điểm gãy: trùng với CSS live (500 / 1024) và Figma mobile 390, tablet 1180 ===== */
 @container app (max-width:1240px){.hd .inp{display:none}.on-s{display:grid}}
+@container app (max-width:1240px){.grid:not(.sl){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container app (max-width:1023px){
  .w{padding:0 24px}
  .hd .w{height:72px;gap:12px}.logo img{height:40px}.hd nav,.hd .ctl>.b:not(.menu),.hd .ctl>.av{display:none}.hd .ctl{margin-left:auto}.menu{display:inline-flex}
  .hero{grid-template-columns:1fr;padding:36px;gap:28px;margin-top:20px}.hero .dsp{font-size:36px;line-height:46px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dh .buy{justify-self:start;width:100%}
+ .grid,.grid:not(.sl){grid-template-columns:repeat(2,minmax(0,1fr))}.dh .buy{justify-self:start;width:100%}
  .g2,.dl{grid-template-columns:1fr}
  .cert{grid-template-columns:1fr;gap:32px;padding:28px}.cert figure{max-width:460px}
  .inst{grid-template-columns:1fr;padding:36px}.inst .ct{justify-content:start}
@@ -462,17 +463,17 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
 }
 @container app (max-width:640px){
  .w{padding:0 16px}.sec{padding-top:48px}
- .hd .w{height:60px;gap:4px}.logo{gap:8px}.logo img{height:34px}.logo span{font-size:14px;line-height:18px;padding-left:8px}.hd .ctl{gap:0}.hd .ctl .lang{display:none}.hd .ctl .ib{width:40px}.menu{height:40px;margin-left:4px!important;padding:0 12px}.menu span{display:none}
+ .hd .w{height:60px;gap:4px}.logo{gap:8px}.hd .ctl{gap:0}.hd .ctl .lang{display:none}.hd .ctl .ib{width:40px}.menu{height:38px;margin-left:4px!important;padding:0 12px;gap:8px;font-size:14px}
  .dsp,.h1{font-size:26px;line-height:34px}.h2{font-size:22px;line-height:30px}
  .hero{padding:24px 20px;margin-top:16px}.hero .dsp{font-size:28px;line-height:36px;font-weight:700}.hero p:not(.eye){font-size:15px;line-height:24px}.hero .row{margin-top:20px}.hero .row .b{width:100%}
  .goal{margin:0 -8px -12px;padding:16px 4px 4px}
  .tabs{gap:24px;margin-inline:-16px;padding-inline:16px}
  .grid.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 20px;gap:12px;scroll-padding:16px;scrollbar-width:none}.grid.sl>*{flex:0 0 282px;scroll-snap-align:start}.grid.sl>:only-child{flex-basis:100%}
- .grid:not(.sl){grid-template-columns:1fr;gap:16px}.grid:not(.sl) .cc h3{min-height:0}.dh .row .b{width:auto}.eye{font-size:12px;letter-spacing:.03em}
+ .grid:not(.sl){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid:not(.sl) .cc{padding:8px 8px 10px}.grid:not(.sl) .cc .bd{padding:10px 4px 0;gap:6px}.grid:not(.sl) .cc h3{min-height:48px;font-size:15px;line-height:24px}.grid:not(.sl) .cc .mt{flex-wrap:wrap;font-size:12px;line-height:18px}.grid.mine{grid-template-columns:1fr;gap:16px}.grid.mine .cc h3{min-height:0}.dh .row .b{width:auto}.eye{font-size:12px;letter-spacing:.03em}
  .cc.h{flex-direction:column;padding:10px 10px 14px;align-items:stretch;gap:0}.cc.h .cv{width:100%}.cc.h .bd{padding:14px 6px 4px}.cc.h h3{font-size:18px;line-height:28px}
  .card{padding:20px}.st{grid-template-columns:88px 1fr 16px;gap:12px}.st+.st::before{left:53px}
  .cert{padding:20px}.inst{padding:28px 20px;margin-top:48px}.inst .ct .b{width:100%}
- .fo{margin-top:64px}.fo .cols{grid-template-columns:1fr;gap:28px;padding:32px 0}
+ .fo{margin-top:64px}.fo .cols{grid-template-columns:1fr;gap:28px;padding:32px 0}.fo ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
  .dh{padding:20px 20px 24px}.dh .h1{font-size:24px;line-height:32px}.dh .buy{margin:0 -8px}
  .oc{grid-template-columns:1fr}.seg{display:flex;width:100%}.seg button{flex:1;padding:0 8px;text-align:center}
  details.ch{padding:0}details.ch summary{padding:16px 18px}.ls{padding:12px 18px}
@@ -641,7 +642,7 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
 <tr><td>Tất cả khóa học</td><td>Thêm cột “Giá bán”</td><td><code>867:31650</code></td><td><span class="k" data-k="RECONFIGURE">RECONFIGURE</span></td></tr>
 <tr><td>Thông tin khóa học</td><td>Thêm card “Giá bán”: giá niêm yết, theo báo giá, miễn phí</td><td>Theo mẫu card Cài đặt chứng chỉ <code>867:32499</code></td><td><span class="k" data-k="EXTEND">EXTEND</span></td></tr></table></div>
 <p>Figma chưa có bản admin cho tablet và mobile. Prototype thu sidebar vào nút menu và cho bảng cuộn ngang để dùng tạm được. Phần này là đề xuất, ưu tiên desktop. Sidebar đặt các mục gần nhau hơn bản Figma (cách 8px thay vì 24px) để thêm nhóm mới mà không phải cuộn quá dài.</p>
-<p>42 màn đã có trong file Figma của LMS, ở page riêng <b>🧭 Năng lực số</b>, khổ 1440. Page chia <b>CLIENT</b> (25 màn) và <b>ADMIN</b> (17 màn). Mỗi bên có 4 khối: VIE sáng, VIE tối, ENG sáng, ENG tối, tổng cộng 168 frame. Trong khối, màn xếp theo luồng, có mô tả cho từng luồng và từng màn. Bản ENG giữ tên và nội dung khóa học bằng tiếng Việt, giống LMS. Prototype này mới có tiếng Việt. <b>Giao diện không còn nhãn “mẫu”, nhưng giá, đơn hàng, tên người và tổ chức, tài khoản ngân hàng, mã QR, tiến độ và chứng chỉ vẫn là dữ liệu mẫu. Phải thay trước khi đưa lên production.</b> Sidebar có nhóm Bán hàng, header và footer Năng lực số là component đề xuất, chỉ đặt trong page này và chưa đưa vào thư viện chung.</p>
+<p>42 màn đã có trong file Figma của LMS, ở page riêng <b>🧭 Năng lực số</b>, khổ 1440. Page chia <b>CLIENT</b> (25 màn) và <b>ADMIN</b> (17 màn). Mỗi bên có 4 khối: VIE sáng, VIE tối, ENG sáng, ENG tối, tổng cộng 168 frame. CLIENT có thêm bản mobile 390 và tablet 1180 (200 frame). Node ID, token và trạng thái còn thiếu nằm trong <code>handoff.html</code>. Trong khối, màn xếp theo luồng, có mô tả cho từng luồng và từng màn. Bản ENG giữ tên và nội dung khóa học bằng tiếng Việt, giống LMS. Prototype này mới có tiếng Việt. <b>Giao diện không còn nhãn “mẫu”, nhưng giá, đơn hàng, tên người và tổ chức, tài khoản ngân hàng, mã QR, tiến độ và chứng chỉ vẫn là dữ liệu mẫu. Phải thay trước khi đưa lên production.</b> Sidebar có nhóm Bán hàng, header và footer Năng lực số là component đề xuất, chỉ đặt trong page này và chưa đưa vào thư viện chung.</p>
 <h3 class="h3">Backend cần có</h3>
 <div class="sc"><table><tr><th>Hạng mục</th><th>Dữ liệu tối thiểu</th><th>Đợt</th></tr>
 <tr><td>Giá khóa học</td><td>Trường <code>price</code>, <code>strikeOutPrice</code> đã có trong API. Cần phân biệt giá trống (theo báo giá) với giá 0 (miễn phí)</td><td>1</td></tr>
@@ -864,7 +865,7 @@ function my(){if(!S.login)return `<div class="w" style="padding-top:48px"><div c
 const E=[...S.enr].map(i=>by[i]),cur=E.find(c=>pct(c)<100),fin=E.filter(c=>pct(c)===100),last=fin.at(-1)||cur;const sug=[...new Set((last?next(last.id):Object.values(by)).filter(c=>!S.enr.has(c.id)))].slice(0,3);
 return `<div class="w" style="padding-top:36px"><div class="row sp"><h1 class="h1">Khóa học của tôi</h1><span class="row"><a class="b out" href="#certs">${ic('award')} Chứng chỉ của tôi</a><button class="b out" data-a="code">Nhập mã kích hoạt</button></span></div>
 ${cur?`<section class="card now" style="margin-top:20px" data-k="RECOMPOSE · Học tiếp">${cover(cur)}<div><p class="ov">Đang học</p><h2 class="h2">${cur.title}</h2><p class="m">Bài tiếp theo: ${lessons(cur).find(l=>!S.done[l.id]).title}</p><div class="pg" style="margin-top:10px;max-width:420px"><i style="--v:${pct(cur)}%"></i>${pct(cur)}%</div></div><a class="b L pri" href="#course-${cur.id}">Tiếp tục học ${ic('arrow')}</a></section>`:''}
-<section style="margin-top:32px"><h2 class="h3" style="margin-bottom:14px">Tất cả khóa đã tham gia</h2><div class="grid">${E.map(c=>card(c)).join('')}</div></section>
+<section style="margin-top:32px"><h2 class="h3" style="margin-bottom:14px">Tất cả khóa đã tham gia</h2><div class="grid mine">${E.map(c=>card(c)).join('')}</div></section>
 ${sug.length?`<section class="sec"><p class="ov">Học tiếp</p><h2 class="h1" style="margin-bottom:${last?4:20}px">Gợi ý cho bạn</h2>${last?`<p class="m" style="margin-bottom:20px">Vì bạn ${pct(last)===100?'đã hoàn thành':'đang học'} “${last.title}”</p>`:''}<div class="grid sl">${sug.map(c=>card(c)).join('')}</div></section>`:''}</div>`}
 
 const close=`<button class="ib x" data-a="close" aria-label="Đóng">${ic('x')}</button>`;

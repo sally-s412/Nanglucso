@@ -123,7 +123,7 @@ function my(){if(!S.login)return `<div class="w" style="padding-top:48px"><div c
 const E=[...S.enr].map(i=>by[i]),cur=E.find(c=>pct(c)<100),fin=E.filter(c=>pct(c)===100),last=fin.at(-1)||cur;const sug=[...new Set((last?next(last.id):Object.values(by)).filter(c=>!S.enr.has(c.id)))].slice(0,3);
 return `<div class="w" style="padding-top:36px"><div class="row sp"><h1 class="h1">Khóa học của tôi</h1><span class="row"><a class="b out" href="#certs">${ic('award')} Chứng chỉ của tôi</a><button class="b out" data-a="code">Nhập mã kích hoạt</button></span></div>
 ${cur?`<section class="card now" style="margin-top:20px" data-k="RECOMPOSE · Học tiếp">${cover(cur)}<div><p class="ov">Đang học</p><h2 class="h2">${cur.title}</h2><p class="m">Bài tiếp theo: ${lessons(cur).find(l=>!S.done[l.id]).title}</p><div class="pg" style="margin-top:10px;max-width:420px"><i style="--v:${pct(cur)}%"></i>${pct(cur)}%</div></div><a class="b L pri" href="#course-${cur.id}">Tiếp tục học ${ic('arrow')}</a></section>`:''}
-<section style="margin-top:32px"><h2 class="h3" style="margin-bottom:14px">Tất cả khóa đã tham gia</h2><div class="grid">${E.map(c=>card(c)).join('')}</div></section>
+<section style="margin-top:32px"><h2 class="h3" style="margin-bottom:14px">Tất cả khóa đã tham gia</h2><div class="grid mine">${E.map(c=>card(c)).join('')}</div></section>
 ${sug.length?`<section class="sec"><p class="ov">Học tiếp</p><h2 class="h1" style="margin-bottom:${last?4:20}px">Gợi ý cho bạn</h2>${last?`<p class="m" style="margin-bottom:20px">Vì bạn ${pct(last)===100?'đã hoàn thành':'đang học'} “${last.title}”</p>`:''}<div class="grid sl">${sug.map(c=>card(c)).join('')}</div></section>`:''}</div>`}
 
 const close=`<button class="ib x" data-a="close" aria-label="Đóng">${ic('x')}</button>`;
