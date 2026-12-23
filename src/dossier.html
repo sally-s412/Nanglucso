@@ -1,38 +1,40 @@
 <div class="ds"><p class="ov">Hồ sơ thiết kế · 23/12/2026</p><h1 class="dsp">Làm lại phần khám phá và học tiếp, giữ nguyên lõi LMS</h1>
-<p style="font-size:16px;line-height:27px">Tenant hiện dùng nguyên trang chủ của SotaEdu LMS. Bản đề xuất giữ toàn bộ token và phần lớn component, thêm 7 phần mở rộng nhỏ và một luồng mua hoàn chỉnh cho tổ chức. Luồng mua là chức năng mới, LMS hiện chưa có thanh toán.</p>
-<nav class="idx"><a class="lk" href="#dossier" data-j="d1">Cần chốt</a><a class="lk" href="#dossier" data-j="d8">Luồng mua</a><a class="lk" href="#dossier" data-j="d2">AS-IS và TO-BE</a><a class="lk" href="#dossier" data-j="d3">Kiểm kê Design System</a><a class="lk" href="#dossier" data-j="d4">Ma trận tái sử dụng</a><a class="lk" href="#dossier" data-j="d5">Token</a><a class="lk" href="#dossier" data-j="d6">Có sẵn hay cần làm</a><a class="lk" href="#dossier" data-j="d7">Tiêu chí nghiệm thu</a></nav>
+<p style="font-size:16px;line-height:27px">Tenant hiện dùng nguyên trang chủ của SotaEdu LMS. Bản đề xuất giữ toàn bộ token và phần lớn component, thêm 7 phần mở rộng nhỏ và luồng mua cho cá nhân và tổ chức. Luồng mua là chức năng mới, LMS hiện chưa có thanh toán.</p>
+<nav class="idx"><a class="lk" href="#dossier" data-j="d1">Chưa định nghĩa</a><a class="lk" href="#dossier" data-j="d8">Luồng mua</a><a class="lk" href="#dossier" data-j="d2">AS-IS và TO-BE</a><a class="lk" href="#dossier" data-j="d3">Kiểm kê Design System</a><a class="lk" href="#dossier" data-j="d4">Ma trận tái sử dụng</a><a class="lk" href="#dossier" data-j="d5">Token</a><a class="lk" href="#dossier" data-j="d6">Có sẵn hay cần làm</a><a class="lk" href="#dossier" data-j="d7">Tiêu chí nghiệm thu</a></nav>
 
 <h2 id="d0">Đã chốt</h2>
-<ul class="ck"><li>/*IC*/<span>Bên mua là doanh nghiệp, trường học, trung tâm. Người học nhận suất từ tổ chức.</span></li><li>/*IC*/<span>Có bán khóa và cấp chứng chỉ. LMS chưa có thanh toán nên các màn mua hàng được vẽ mới.</span></li><li>/*IC*/<span>Khóa học và danh mục hiện tại chỉ là dữ liệu đồng bộ để mô phỏng. Bố cục không phụ thuộc vào chúng: bật “24 khóa học” trên thanh trên cùng để xem khi có nhiều khóa, có mục nổi bật và phân trang.</span></li></ul>
-<h2 id="d1">Cần chốt trước khi lập trình</h2>
-<ol class="dec">
-<li class="card"><b>1. Hình thức thanh toán ở đợt đầu</b>Tôi đề xuất chuyển khoản kèm báo giá trước, cổng trực tuyến sau. Tổ chức thường cần báo giá, hợp đồng và hóa đơn, nên hai hình thức này đủ để bắt đầu bán. Việc ghi nhận chuyển khoản có thể làm thủ công lúc đầu.</li>
-<li class="card"><b>2. Giá đã gồm thuế chưa, ai xuất hóa đơn</b>Prototype chỉ hiện “Tổng cộng”, chưa tách thuế. Cần chốt cách ghi giá, thời điểm xuất hóa đơn và đơn vị hóa đơn điện tử.</li>
-<li class="card"><b>3. Quy định về suất học</b>Hạn sử dụng, có thu hồi được khi người học đã bắt đầu không, có hoàn tiền không. Prototype chỉ cho thu hồi suất ở trạng thái “Đã mời”.</li>
-<li class="card"><b>4. Ai quản lý suất học trong một tổ chức</b>Prototype giả định tài khoản đặt mua cũng là tài khoản quản lý. Nếu một trường có nhiều người phụ trách thì cần thêm phân quyền.</li>
-<li class="card"><b>5. Cá nhân có được mua lẻ không</b>Hiện form chỉ dành cho tổ chức và bắt buộc mã số thuế. Nếu bán cho cá nhân thì thêm lựa chọn “Cá nhân” và ẩn mã số thuế.</li>
-<li class="card"><b>6. API công khai trả về nhiều hơn cần thiết</b>Danh sách khóa học trả kèm email tài khoản người tạo, chương trình học trả kèm đường dẫn file bài giảng, dù chưa đăng nhập. Tôi chưa thử mở các file này. Khi bán khóa có phí, việc này nên được kiểm tra trước.</li></ol>
+<ul class="ck"><li>/*IC*/<span>Cá nhân và tổ chức (doanh nghiệp, trường học, trung tâm) đều mua được.</span></li><li>/*IC*/<span>Đợt đầu chỉ có chuyển khoản, qua số tài khoản hoặc mã QR, và báo giá. Không có cổng trực tuyến.</span></li><li>/*IC*/<span>Giá hiển thị đã bao gồm thuế.</span></li><li>/*IC*/<span>Người đã có tài khoản không phải điền lại thông tin. Cá nhân không điền gì, tổ chức chỉ điền một lần.</span></li><li>/*IC*/<span>Khóa có chứng chỉ. Khóa học và danh mục hiện tại chỉ để mô phỏng. Bật “24 khóa học” để xem khi có nhiều khóa.</span></li></ul>
+<h2 id="d1">Chưa định nghĩa</h2><p>Các điểm này chưa chặn việc thiết kế. Bảng ghi rõ prototype đang tạm giả định gì để đội dự án không hiểu nhầm là quy định.</p>
+<div class="sc"><table><tr><th>Điểm mở</th><th>Prototype đang làm</th><th>Ảnh hưởng nếu đổi</th></tr>
+<tr><td>Hạn dùng của suất học</td><td>Không hiển thị hạn</td><td>Thêm một dòng ngày hết hạn ở ô mua, đơn hàng và trang suất học</td></tr>
+<tr><td>Thu hồi suất học</td><td>Chỉ thu hồi được suất ở trạng thái “Đã mời”</td><td>Ẩn nút, hoặc mở cho cả người đang học</td></tr>
+<tr><td>Hoàn tiền</td><td>Không nhắc tới ở bất kỳ màn nào</td><td>Thêm trạng thái đơn “Đã hoàn tiền” và nút yêu cầu</td></tr>
+<tr><td>Số người quản lý của một tổ chức</td><td>Một người, là tài khoản đặt mua</td><td>Thêm màn mời người quản lý và phân quyền</td></tr>
+<tr><td>Thời gian xác nhận chuyển khoản, hạn của đơn chưa trả</td><td>Không hứa thời gian, đơn không tự hủy</td><td>Thêm một dòng thời hạn ở màn chuyển khoản</td></tr>
+<tr><td>Hóa đơn cho cá nhân</td><td>Gửi về email tài khoản, không hỏi thêm</td><td>Thêm lựa chọn nhập thông tin hóa đơn</td></tr></table></div>
+<p><b>Cần kiểm tra sớm:</b> API công khai trả kèm email tài khoản người tạo khóa và đường dẫn file bài giảng, dù chưa đăng nhập. Tôi chưa thử mở các file này. Khi bán khóa có phí, việc này nên được xử lý trước.</p>
 
-<h2 id="d8">Luồng mua cho tổ chức</h2>
-<div class="sc"><table><tr><th>Bước</th><th>Màn hình</th><th>Dựng từ</th><th>Trạng thái đã vẽ</th></tr>
-<tr><td>1. Chọn</td><td>Chi tiết khóa học: giá, số suất, tạm tính</td><td>Card ghi danh</td><td>Có phí, miễn phí, đã ghi danh</td></tr>
-<tr><td>2. Giỏ hàng</td><td>Nhiều khóa, sửa số suất, xóa</td><td>Card, Course cover</td><td>Có hàng, trống</td></tr>
-<tr><td>3. Thông tin</td><td>Tổ chức, người liên hệ, hình thức thanh toán</td><td>Form đăng ký dự thi <code>1458:44380</code></td><td>Mặc định, lỗi từng ô, chưa đăng nhập</td></tr>
-<tr><td>4a. Chuyển khoản</td><td>QR, số tiền, nội dung chuyển khoản</td><td>Card (khối QR là mới)</td><td>Chờ thanh toán</td></tr>
-<tr><td>4b. Cổng trực tuyến</td><td>Trang của nhà cung cấp, chỉ là chỗ giữ</td><td>Ngoài phạm vi thiết kế</td><td>Thành công, thất bại</td></tr>
-<tr><td>4c. Báo giá</td><td>Gửi yêu cầu, SotaTek Education phản hồi qua email</td><td>Đăng ký thành công <code>1458:44858</code></td><td>Đã gửi</td></tr>
-<tr><td>5. Kết quả</td><td>Thành công, thất bại</td><td>Đăng ký thành công <code>1458:44858</code>, Status icon</td><td>Cả hai</td></tr>
-<tr><td>6. Đơn hàng</td><td>Danh sách, chi tiết, hủy đơn, tải hóa đơn</td><td>Card, Status, Outline</td><td>Chờ thanh toán, đã thanh toán, chờ báo giá, lỗi, đã hủy, trống</td></tr>
-<tr><td>7. Cấp suất</td><td>Nhập email, theo dõi tiến độ và chứng chỉ</td><td>Card, Progress, Modal</td><td>Trống, lỗi email, hết suất, thu hồi</td></tr>
-<tr><td>8. Người học</td><td>Trang nhận suất, nhập mã kích hoạt</td><td>Card thành công, Modal</td><td>Chưa đăng nhập, đã nhận</td></tr></table></div>
+<h2 id="d8">Luồng mua</h2>
+<div class="sc"><table><tr><th>Bước</th><th>Cá nhân</th><th>Tổ chức</th></tr>
+<tr><td>1. Ô mua ở trang chi tiết</td><td>Tab “Cá nhân”: giá, Mua ngay, Thêm vào giỏ hàng</td><td>Tab “Tổ chức”: thêm số suất, tạm tính, Nhận báo giá</td></tr>
+<tr><td>2. Đăng nhập</td><td colspan="2">Chỉ hỏi khi bấm thanh toán. Sau khi đăng nhập, người mua về đúng bước đang làm</td></tr>
+<tr><td>3. Thanh toán</td><td>Một màn, không có ô nhập. Lấy tên và email từ tài khoản</td><td>Lần đầu điền 5 ô. Lần sau chỉ hiện thẻ tóm tắt và nút Sửa</td></tr>
+<tr><td>4. Chuyển khoản</td><td colspan="2">Mã QR và số tài khoản trên cùng một màn. Trên mobile, số tài khoản lên trước vì khó quét QR bằng chính máy đang dùng</td></tr>
+<tr><td>5. Chờ xác nhận</td><td>Trang khóa học báo có đơn đang chờ để tránh mua trùng</td><td>Theo dõi ở Đơn hàng</td></tr>
+<tr><td>6. Hoàn tất</td><td>Khóa mở ngay trong Khóa học của tôi</td><td>Suất học mở, mời người học qua email</td></tr></table></div>
+<p><b>Trạng thái đơn.</b> Chuyển khoản: Chờ chuyển khoản, Chờ xác nhận, Đã thanh toán. Báo giá: Chờ báo giá, Đã có báo giá, sau đó đi tiếp như chuyển khoản. Cả hai có thể chuyển sang Đã hủy trước khi người mua báo đã chuyển tiền.</p>
+<div class="sc"><table><tr><th>Màn</th><th>Dựng từ</th></tr><tr><td>Ô mua</td><td>Card ghi danh, Tabs</td></tr><tr><td>Giỏ hàng, Đơn hàng, Suất học</td><td>Card, Course cover, Tag, Outline, Progress, Modal</td></tr><tr><td>Thanh toán cho tổ chức</td><td>Form đăng ký dự thi <code>1458:44380</code></td></tr><tr><td>Thành công, chờ xác nhận, đã gửi yêu cầu</td><td>Đăng ký thành công <code>1458:44858</code></td></tr></table></div>
 <h3 class="h3">Backend cần có</h3>
 <div class="sc"><table><tr><th>Hạng mục</th><th>Dữ liệu tối thiểu</th><th>Đợt</th></tr>
 <tr><td>Giá khóa học</td><td>Trường <code>price</code>, <code>strikeOutPrice</code> đã có trong API, cần nơi nhập ở trang quản trị</td><td>1</td></tr>
-<tr><td>Đơn hàng</td><td>Mã đơn, danh sách khóa và số suất, giá tại lúc mua, tổ chức mua, hình thức, trạng thái</td><td>1</td></tr>
-<tr><td>Xác nhận thanh toán</td><td>Nút xác nhận thủ công cho quản trị, sau đó đối soát tự động theo nội dung chuyển khoản</td><td>1, tự động ở đợt 2</td></tr>
+<tr><td>Đơn hàng</td><td>Mã đơn, loại người mua, danh sách khóa và số suất, giá tại lúc mua, hình thức, trạng thái</td><td>1</td></tr>
+<tr><td>Xác nhận thanh toán</td><td>Trang quản trị có nút xác nhận đã nhận tiền. Sau này đối soát tự động theo nội dung chuyển khoản</td><td>1, tự động ở đợt 2</td></tr>
+<tr><td>Tài khoản nhận tiền</td><td>Ngân hàng, chủ tài khoản, số tài khoản theo tenant, dùng để tạo mã QR</td><td>1</td></tr>
+<tr><td>Báo giá</td><td>Quản trị nhập giá, gửi file, người mua đồng ý hoặc từ chối</td><td>1</td></tr>
+<tr><td>Hồ sơ tổ chức</td><td>Tên, mã số thuế, địa chỉ, email nhận hóa đơn, gắn với tài khoản</td><td>1</td></tr>
 <tr><td>Suất học</td><td>Số suất theo khóa và tổ chức, email được cấp, trạng thái, mã kích hoạt</td><td>1</td></tr>
 <tr><td>Email</td><td>Xác nhận đơn, đã nhận tiền, lời mời học, báo giá</td><td>1</td></tr>
-<tr><td>Cổng thanh toán, hóa đơn điện tử</td><td>Kết nối nhà cung cấp</td><td>2</td></tr></table></div>
+<tr><td>Hóa đơn điện tử tự động</td><td>Kết nối nhà cung cấp</td><td>2</td></tr></table></div>
 
 <h2 id="d2">AS-IS và TO-BE</h2>
 <div class="cmp"><figure><img src="/*ASIS_HOME*/" alt="Trang chủ hiện tại của tenant"><figcaption>AS-IS: trang chủ tenant, chụp 23/12/2026</figcaption></figure><figure><img src="/*TOBE_HOME*/" alt="Trang chủ đề xuất"><figcaption>TO-BE: trang chủ đề xuất, cùng tỷ lệ khung nhìn</figcaption></figure></div>
@@ -43,7 +45,7 @@
 <tr><td>Thẻ khóa học</td><td>“0.0 (0) · 0 học viên”, tên có tiền tố “N5_”</td><td>Ẩn số 0, hiện nhóm, số phần, trình độ. Bỏ tiền tố</td><td>Số 0 làm giảm niềm tin</td></tr>
 <tr><td>Danh sách</td><td>Tiêu đề và lưới thẻ, không có bộ lọc</td><td>Chip nhóm, tìm không dấu, sắp xếp, trạng thái rỗng</td><td>Tìm được theo việc cần làm</td></tr>
 <tr><td>Chi tiết</td><td>Có mô tả và mục lục. <b>Mục tiêu học tập đã nhập trong trường <code>keywords</code> nhưng không hiển thị</b>. Ghi “Ngôn ngữ: Tiếng Anh” cho khóa tiếng Việt. Trình độ “Trung cấp” dễ nhầm với hệ trung cấp</td><td>“Bạn sẽ học được” lên đầu, đối tượng, thông tin khóa, khóa liên quan</td><td>Dữ liệu thuyết phục nhất đang bị bỏ quên</td></tr>
-<tr><td>Mua hàng</td><td>Không có giá, không có cách mua</td><td>Mua theo suất, đơn hàng, cấp suất cho người học</td><td>Mục tiêu kinh doanh chính, bên mua là tổ chức</td></tr>
+<tr><td>Mua hàng</td><td>Không có giá, không có cách mua</td><td>Cá nhân mua nhanh, tổ chức mua theo suất và nhận báo giá</td><td>Mục tiêu kinh doanh chính</td></tr>
 <tr><td>Học tiếp</td><td>Không có gợi ý trên các trang công khai đã kiểm tra</td><td>Ba điểm chạm theo luật cố định</td><td>Tăng đăng ký khóa kế tiếp</td></tr>
 <tr><td>Hệ sinh thái</td><td>Khối “ONE ECOSYSTEM” chiếm một màn hình</td><td>Chuyển thành liên kết ở footer</td><td>Đang dẫn người học rời trang</td></tr></table></div>
 <p>Mục “Khóa học nổi bật” chỉ hiện khi có trên 8 khóa. Với 5 khóa mô phỏng, mục này sẽ lặp lại y hệt lưới khám phá.</p>
@@ -73,8 +75,8 @@
 <tr><td>Khối dành cho tổ chức</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td>Hero card</td><td>Ba bước mua, nút dẫn tới danh sách khóa và email hiện có</td></tr>
 <tr><td>Hero chi tiết, Outline, Card thông tin</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>442:47016</code> <code>474:57562</code></td><td>Desktop dùng 3 tab như bản mobile</td></tr>
 <tr><td>Popup hoàn thành</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td>Modal <code>442:48748</code>, Status icon</td><td>Thêm khóa kế tiếp</td></tr>
-<tr><td>Form thông tin và thanh toán</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td><code>1458:44380</code></td><td>Giữ mục đánh số, ô nhập, thẻ chọn. Bỏ nhãn kỹ thuật tiếng Anh</td></tr>
-<tr><td>Kết quả thanh toán, báo giá</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>1458:44858</code></td><td>Đổi nội dung. Bản thất bại dùng Status icon Danger</td></tr>
+<tr><td>Form thanh toán cho tổ chức</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td><code>1458:44380</code></td><td>Giữ mục đánh số, ô nhập, thẻ chọn. Bỏ nhãn kỹ thuật tiếng Anh</td></tr>
+<tr><td>Kết quả thanh toán, báo giá</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>1458:44858</code></td><td>Đổi nội dung. Bản chờ xác nhận dùng màu Info</td></tr>
 <tr><td>Đơn hàng, Suất học</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td>Card, Tag, Progress, Modal</td><td>Trên mobile, mỗi dòng thành một khối</td></tr>
 <tr><td>Chứng chỉ của tôi, Chi tiết chứng chỉ</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>442:48330</code> <code>442:48383</code></td><td>Giữ nguyên, thêm lối vào từ popup hoàn thành</td></tr>
 <tr><td>Footer, Gia sư Bit</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>298:2362</code> <code>474:153217</code></td><td>Đổi liên kết theo tenant</td></tr></table></div>
@@ -84,7 +86,7 @@
 <tr><td><b>Dòng lý do gợi ý trên Course card</b></td><td>Người học cần biết vì sao khóa được gợi ý</td><td>Nội dung tùy chọn, không truyền thì không hiện</td></tr>
 <tr><td><b>Khối giá</b></td><td>Không tìm thấy mẫu nào trong Figma</td><td>Chỉ hiện khi <code>price</code> có giá trị</td></tr>
 <tr><td><b>Bộ chọn số lượng</b></td><td>Mua theo suất cần tăng giảm và gõ số. Input hiện chỉ có dạng chữ và danh sách chọn</td><td>Component mới, chỉ dùng ở luồng mua</td></tr>
-<tr><td><b>Khối QR chuyển khoản</b></td><td>Không có mẫu nào hiển thị thông tin chuyển khoản</td><td>Chỉ hiện khi tenant cấu hình tài khoản nhận tiền</td></tr>
+<tr><td><b>Khối chuyển khoản</b></td><td>Không có mẫu nào hiển thị thông tin chuyển khoản</td><td>Chỉ hiện khi tenant cấu hình tài khoản nhận tiền</td></tr>
 <tr><td><b>Icon giỏ hàng</b></td><td>Bộ 57 icon không có. Vẽ cùng khung 24, nét 1.75</td><td>Bật theo tenant có bán khóa</td></tr>
 <tr><td><b>Thanh CTA dính trên mobile</b></td><td>Trang chi tiết dài, nút đăng ký trôi khỏi màn hình</td><td>Bật theo cấu hình tenant</td></tr></table></div>
 
@@ -109,8 +111,8 @@
 <tr><td>Ưu tiên tái sử dụng</td><td>Đạt</td><td>Bảy EXTEND, đều bật tắt được theo tenant</td></tr>
 <tr><td>Nhận diện riêng</td><td>Đạt một phần</td><td>Có tên, thông điệp, cấu trúc riêng. Logo tenant chính thức vẫn cần thiết kế</td></tr>
 <tr><td>Dễ tìm khóa học</td><td>Cần kiểm chứng</td><td>Nên thử với 5 tới 8 người học, giao việc “tìm khóa giúp bạn kiểm tra tin tuyển dụng”</td></tr>
-<tr><td>Mua hàng</td><td>Đạt ở mức prototype</td><td>Bấm được từ chọn khóa tới người học nhận suất. Cần thử với 3 tới 5 người phụ trách đào tạo</td></tr>
+<tr><td>Mua hàng</td><td>Đạt ở mức prototype</td><td>Bấm được trọn luồng cá nhân và tổ chức. Cần thử với người học và người phụ trách đào tạo</td></tr>
 <tr><td>Học tiếp</td><td>Đạt ở mức prototype</td><td>Ba điểm chạm bấm được</td></tr>
-<tr><td>Đa thiết bị</td><td>/*RESP*/</td><td>Kiểm tự động 18 màn ở 1440, 820 và 390px, sáng và tối</td></tr>
+<tr><td>Đa thiết bị</td><td>/*RESP*/</td><td>Kiểm tự động 21 màn ở 1440, 820 và 390px, sáng và tối</td></tr>
 <tr><td>Dễ tiếp cận</td><td>Đạt một phần</td><td>Nút và liên kết chính cao từ 40px. Một số cặp màu gốc chưa đạt AA, xem bảng tương phản</td></tr>
 <tr><td>Tách hiện có và đề xuất</td><td>Đạt</td><td>Bảng ở trên, nhãn trên giao diện, thẻ “Dữ liệu mẫu”</td></tr></table></div></div>

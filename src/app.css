@@ -294,3 +294,11 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
 .okc .facts dt{text-align:left}.facts dt{flex:none}.facts dd{overflow-wrap:anywhere}
 @container app (max-width:640px){.ln .li{grid-column:2/-1}.okc .two,dialog .two{grid-template-columns:1fr}.stat+.pg{margin-top:4px}.fl:has(#ssel){flex:1 0 100%!important}.nobit .bit{display:none}.simu .b,.tr .b.S{height:40px}}
 .hero .buy .row{margin-top:0}textarea{font:inherit}
+
+.seg.who{display:flex;background:var(--surface-nested)}.seg.who button{flex:1;text-align:center;height:40px}.pgx .seg.who{width:260px;background:var(--surface-card)}
+.acc{display:flex;gap:14px;align-items:center;margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--surface-nested)}.acc>span:nth-child(2){flex:1;overflow-wrap:anywhere}.acc.sv{margin:0}
+.ops.o2{grid-template-columns:repeat(2,minmax(0,1fr))}.ln.one{grid-template-columns:128px minmax(0,1fr) auto}.ln .li .tag{margin-top:4px;white-space:normal;height:auto;padding:3px 10px;border-radius:12px}
+.si.info{background:var(--status-info-soft)}.si.info span{background:var(--status-info-core);color:var(--status-info-core-icon)}
+.payc{align-items:start}.payc h2{margin-bottom:12px}.qr{display:grid;justify-items:center}.payc .tag{margin-top:12px;white-space:normal;height:auto;padding:3px 10px}
+@container app (max-width:640px){.pgx .seg.who{width:100%}.ops.o2{grid-template-columns:1fr}.ln.one{grid-template-columns:88px minmax(0,1fr)}.ln.one .am{grid-column:2;text-align:left}.payc>div:last-child{order:-1}.acc.sv{flex-wrap:wrap}.qr .b,.acc .b{height:40px}}
+.hero .buy p.m{color:var(--text-muted);font-size:14px;line-height:20px;max-width:none}.hero .buy .seg.who{display:flex;width:100%}.hero .buy .note p{color:inherit;font-size:14px;line-height:20px}
