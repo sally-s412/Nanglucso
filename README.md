@@ -3,6 +3,7 @@
 Mở `index.html` bằng trình duyệt, không cần cài đặt hay kết nối mạng. Thanh đen trên cùng là công cụ duyệt, không thuộc sản phẩm.
 
 - `src/`: mã nguồn. `tokens.css` lấy nguyên từ CSS của site live, tên trùng với biến trong Figma.
+- `src/shop.js`: luồng mua của cá nhân và tổ chức. `src/admin.js`: phần bán hàng trong site admin. Hai phần dùng chung dữ liệu đơn hàng.
 - `src/courses.json`: dữ liệu công khai của tenant, chụp ngày 23/12/2026.
 - `python3 build.py`: ghép lại `index.html` sau khi sửa.
 

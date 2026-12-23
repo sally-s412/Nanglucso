@@ -1,9 +1,9 @@
 <div class="ds"><p class="ov">Hồ sơ thiết kế · 23/12/2026</p><h1 class="dsp">Làm lại phần khám phá và học tiếp, giữ nguyên lõi LMS</h1>
-<p style="font-size:16px;line-height:27px">Tenant hiện dùng nguyên trang chủ của SotaEdu LMS. Bản đề xuất giữ toàn bộ token và phần lớn component, thêm 7 phần mở rộng nhỏ và luồng mua cho cá nhân và tổ chức. Luồng mua là chức năng mới, LMS hiện chưa có thanh toán.</p>
-<nav class="idx"><a class="lk" href="#dossier" data-j="d1">Chưa định nghĩa</a><a class="lk" href="#dossier" data-j="d8">Luồng mua</a><a class="lk" href="#dossier" data-j="d2">AS-IS và TO-BE</a><a class="lk" href="#dossier" data-j="d3">Kiểm kê Design System</a><a class="lk" href="#dossier" data-j="d4">Ma trận tái sử dụng</a><a class="lk" href="#dossier" data-j="d5">Token</a><a class="lk" href="#dossier" data-j="d6">Có sẵn hay cần làm</a><a class="lk" href="#dossier" data-j="d7">Tiêu chí nghiệm thu</a></nav>
+<p style="font-size:16px;line-height:27px">Tenant hiện dùng nguyên trang chủ của SotaEdu LMS. Bản đề xuất giữ toàn bộ token và phần lớn component, thêm luồng mua cho cá nhân và tổ chức, cùng phần bán hàng trong site admin của LMS. Hai phần này là chức năng mới, LMS hiện chưa có thanh toán.</p>
+<nav class="idx"><a class="lk" href="#dossier" data-j="d1">Chưa định nghĩa</a><a class="lk" href="#dossier" data-j="d8">Luồng mua</a><a class="lk" href="#dossier" data-j="d9">Quản trị</a><a class="lk" href="#dossier" data-j="d2">AS-IS và TO-BE</a><a class="lk" href="#dossier" data-j="d3">Kiểm kê Design System</a><a class="lk" href="#dossier" data-j="d4">Ma trận tái sử dụng</a><a class="lk" href="#dossier" data-j="d5">Token</a><a class="lk" href="#dossier" data-j="d6">Có sẵn hay cần làm</a><a class="lk" href="#dossier" data-j="d7">Tiêu chí nghiệm thu</a></nav>
 
 <h2 id="d0">Đã chốt</h2>
-<ul class="ck"><li>/*IC*/<span>Cá nhân và tổ chức (doanh nghiệp, trường học, trung tâm) đều mua được.</span></li><li>/*IC*/<span>Đợt đầu chỉ có chuyển khoản, qua số tài khoản hoặc mã QR, và báo giá. Không có cổng trực tuyến.</span></li><li>/*IC*/<span>Giá hiển thị đã bao gồm thuế.</span></li><li>/*IC*/<span>Người đã có tài khoản không phải điền lại thông tin. Cá nhân không điền gì, tổ chức chỉ điền một lần.</span></li><li>/*IC*/<span>Khóa có chứng chỉ. Khóa học và danh mục hiện tại chỉ để mô phỏng. Bật “24 khóa học” để xem khi có nhiều khóa.</span></li></ul>
+<ul class="ck"><li>/*IC*/<span>Cá nhân và tổ chức (doanh nghiệp, trường học, trung tâm) đều mua được.</span></li><li>/*IC*/<span>Đợt đầu chỉ có chuyển khoản, qua số tài khoản hoặc mã QR, và báo giá. Không có cổng trực tuyến.</span></li><li>/*IC*/<span>Nhận báo giá chỉ hiện ở khóa không có giá niêm yết, và chỉ dành cho tổ chức. Khóa có giá thì mua thẳng.</span></li><li>/*IC*/<span>Phần quản trị nằm trong site admin của LMS. LMS và Năng lực số dùng chung một bộ màn admin.</span></li><li>/*IC*/<span>Giá hiển thị đã bao gồm thuế.</span></li><li>/*IC*/<span>Người đã có tài khoản không phải điền lại thông tin. Cá nhân không điền gì, tổ chức chỉ điền một lần.</span></li><li>/*IC*/<span>Khóa có chứng chỉ. Khóa học và danh mục hiện tại chỉ để mô phỏng. Bật “24 khóa học” để xem khi có nhiều khóa.</span></li></ul>
 <h2 id="d1">Chưa định nghĩa</h2><p>Các điểm này chưa chặn việc thiết kế. Bảng ghi rõ prototype đang tạm giả định gì để đội dự án không hiểu nhầm là quy định.</p>
 <div class="sc"><table><tr><th>Điểm mở</th><th>Prototype đang làm</th><th>Ảnh hưởng nếu đổi</th></tr>
 <tr><td>Hạn dùng của suất học</td><td>Không hiển thị hạn</td><td>Thêm một dòng ngày hết hạn ở ô mua, đơn hàng và trang suất học</td></tr>
@@ -11,12 +11,15 @@
 <tr><td>Hoàn tiền</td><td>Không nhắc tới ở bất kỳ màn nào</td><td>Thêm trạng thái đơn “Đã hoàn tiền” và nút yêu cầu</td></tr>
 <tr><td>Số người quản lý của một tổ chức</td><td>Một người, là tài khoản đặt mua</td><td>Thêm màn mời người quản lý và phân quyền</td></tr>
 <tr><td>Thời gian xác nhận chuyển khoản, hạn của đơn chưa trả</td><td>Không hứa thời gian, đơn không tự hủy</td><td>Thêm một dòng thời hạn ở màn chuyển khoản</td></tr>
+<tr><td>Khách chuyển thiếu hoặc thừa tiền</td><td>Thiếu thì không cho xác nhận. Thừa thì vẫn xác nhận và ghi số tiền thừa vào lịch sử</td><td>Thêm cách ghi nhận trả nhiều lần hoặc hoàn phần thừa</td></tr>
+<tr><td>Cá nhân muốn mua khóa theo báo giá</td><td>Không mua được, trang ghi rõ khóa dành cho tổ chức</td><td>Thêm nút liên hệ cho cá nhân</td></tr>
+<tr><td>Ai trong admin được xác nhận tiền</td><td>Mọi tài khoản quản trị</td><td>Thêm quyền riêng cho kế toán</td></tr>
 <tr><td>Hóa đơn cho cá nhân</td><td>Gửi về email tài khoản, không hỏi thêm</td><td>Thêm lựa chọn nhập thông tin hóa đơn</td></tr></table></div>
 <p><b>Cần kiểm tra sớm:</b> API công khai trả kèm email tài khoản người tạo khóa và đường dẫn file bài giảng, dù chưa đăng nhập. Tôi chưa thử mở các file này. Khi bán khóa có phí, việc này nên được xử lý trước.</p>
 
 <h2 id="d8">Luồng mua</h2>
 <div class="sc"><table><tr><th>Bước</th><th>Cá nhân</th><th>Tổ chức</th></tr>
-<tr><td>1. Ô mua ở trang chi tiết</td><td>Tab “Cá nhân”: giá, Mua ngay, Thêm vào giỏ hàng</td><td>Tab “Tổ chức”: thêm số suất, tạm tính, Nhận báo giá</td></tr>
+<tr><td>1. Ô mua ở trang chi tiết</td><td>Tab “Cá nhân”: giá, Mua ngay, Thêm vào giỏ hàng</td><td>Tab “Tổ chức”: thêm số suất, tạm tính. Khóa không niêm yết giá thì chỉ có Nhận báo giá</td></tr>
 <tr><td>2. Đăng nhập</td><td colspan="2">Chỉ hỏi khi bấm thanh toán. Sau khi đăng nhập, người mua về đúng bước đang làm</td></tr>
 <tr><td>3. Thanh toán</td><td>Một màn, không có ô nhập. Lấy tên và email từ tài khoản</td><td>Lần đầu điền 5 ô. Lần sau chỉ hiện thẻ tóm tắt và nút Sửa</td></tr>
 <tr><td>4. Chuyển khoản</td><td colspan="2">Mã QR và số tài khoản trên cùng một màn. Trên mobile, số tài khoản lên trước vì khó quét QR bằng chính máy đang dùng</td></tr>
@@ -24,13 +27,24 @@
 <tr><td>6. Hoàn tất</td><td>Khóa mở ngay trong Khóa học của tôi</td><td>Suất học mở, mời người học qua email</td></tr></table></div>
 <p><b>Trạng thái đơn.</b> Chuyển khoản: Chờ chuyển khoản, Chờ xác nhận, Đã thanh toán. Báo giá: Chờ báo giá, Đã có báo giá, sau đó đi tiếp như chuyển khoản. Cả hai có thể chuyển sang Đã hủy trước khi người mua báo đã chuyển tiền.</p>
 <div class="sc"><table><tr><th>Màn</th><th>Dựng từ</th></tr><tr><td>Ô mua</td><td>Card ghi danh, Tabs</td></tr><tr><td>Giỏ hàng, Đơn hàng, Suất học</td><td>Card, Course cover, Tag, Outline, Progress, Modal</td></tr><tr><td>Thanh toán cho tổ chức</td><td>Form đăng ký dự thi <code>1458:44380</code></td></tr><tr><td>Thành công, chờ xác nhận, đã gửi yêu cầu</td><td>Đăng ký thành công <code>1458:44858</code></td></tr></table></div>
+<h2 id="d9">Quản trị bán hàng trong site admin</h2>
+<p>Thêm một nhóm menu “Bán hàng” vào sidebar hiện có và một card vào form khóa học. Các màn admin khác giữ nguyên. Prototype nối hai phía: xác nhận tiền ở admin thì khóa mở bên người mua.</p>
+<div class="sc"><table><tr><th>Màn</th><th>Việc làm được</th><th>Dựng từ Figma</th><th>Loại</th></tr>
+<tr><td>Đơn hàng</td><td>Mở ra là các đơn cần xử lý. Tìm, lọc theo trạng thái và loại người mua</td><td>Sự kiện học tập <code>1420:42293</code></td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td></tr>
+<tr><td>Chi tiết đơn, xác nhận tiền</td><td>Đối chiếu sao kê, nhập số tiền thực nhận, báo chưa thấy tiền, hủy đơn</td><td>Card ở Chi tiết tenant <code>867:34262</code>, modal ở Tạo ca thi <code>1391:42173</code></td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td></tr>
+<tr><td>Lập báo giá</td><td>Nhập đơn giá, hạn hiệu lực, đính kèm file. Sửa và gửi lại khi khách chưa đồng ý</td><td>Bảng và ô nhập của admin</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td></tr>
+<tr><td>Hóa đơn</td><td>Tải file lên, khách tải được từ đơn hàng</td><td>Dropzone ở Thông tin khóa học <code>867:32499</code></td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td></tr>
+<tr><td>Tài khoản nhận tiền</td><td>Sửa ngân hàng, số tài khoản, chủ tài khoản, xem trước phía người mua</td><td>Form admin</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td></tr>
+<tr><td>Tất cả khóa học</td><td>Thêm cột “Giá bán”</td><td><code>867:31650</code></td><td><span class="k" data-k="RECONFIGURE">RECONFIGURE</span></td></tr>
+<tr><td>Thông tin khóa học</td><td>Thêm card “Giá bán”: giá niêm yết, theo báo giá, miễn phí</td><td>Theo mẫu card Cài đặt chứng chỉ <code>867:32499</code></td><td><span class="k" data-k="EXTEND">EXTEND</span></td></tr></table></div>
+<p>Figma chưa có bản admin cho tablet và mobile. Prototype thu sidebar vào nút menu và cho bảng cuộn ngang để dùng tạm được. Phần này là đề xuất, ưu tiên desktop. Sidebar đặt các mục gần nhau hơn bản Figma (cách 8px thay vì 24px) để thêm nhóm mới mà không phải cuộn quá dài.</p>
 <h3 class="h3">Backend cần có</h3>
 <div class="sc"><table><tr><th>Hạng mục</th><th>Dữ liệu tối thiểu</th><th>Đợt</th></tr>
-<tr><td>Giá khóa học</td><td>Trường <code>price</code>, <code>strikeOutPrice</code> đã có trong API, cần nơi nhập ở trang quản trị</td><td>1</td></tr>
+<tr><td>Giá khóa học</td><td>Trường <code>price</code>, <code>strikeOutPrice</code> đã có trong API. Cần phân biệt giá trống (theo báo giá) với giá 0 (miễn phí)</td><td>1</td></tr>
 <tr><td>Đơn hàng</td><td>Mã đơn, loại người mua, danh sách khóa và số suất, giá tại lúc mua, hình thức, trạng thái</td><td>1</td></tr>
-<tr><td>Xác nhận thanh toán</td><td>Trang quản trị có nút xác nhận đã nhận tiền. Sau này đối soát tự động theo nội dung chuyển khoản</td><td>1, tự động ở đợt 2</td></tr>
+<tr><td>Xác nhận thanh toán</td><td>Số tiền thực nhận, mã giao dịch, người xác nhận, thời điểm. Sau này đối soát tự động theo nội dung chuyển khoản</td><td>1, tự động ở đợt 2</td></tr>
 <tr><td>Tài khoản nhận tiền</td><td>Ngân hàng, chủ tài khoản, số tài khoản theo tenant, dùng để tạo mã QR</td><td>1</td></tr>
-<tr><td>Báo giá</td><td>Quản trị nhập giá, gửi file, người mua đồng ý hoặc từ chối</td><td>1</td></tr>
+<tr><td>Báo giá</td><td>Đơn giá theo khóa, hạn hiệu lực, file đính kèm, lần gửi, phản hồi của khách</td><td>1</td></tr>
 <tr><td>Hồ sơ tổ chức</td><td>Tên, mã số thuế, địa chỉ, email nhận hóa đơn, gắn với tài khoản</td><td>1</td></tr>
 <tr><td>Suất học</td><td>Số suất theo khóa và tổ chức, email được cấp, trạng thái, mã kích hoạt</td><td>1</td></tr>
 <tr><td>Email</td><td>Xác nhận đơn, đã nhận tiền, lời mời học, báo giá</td><td>1</td></tr>
@@ -108,11 +122,11 @@
 <h2 id="d7">Tiêu chí nghiệm thu</h2>
 <div class="sc"><table><tr><th>Tiêu chí</th><th>Kết quả</th><th>Cách kiểm</th></tr>
 <tr><td>Đúng Design System</td><td>Đạt</td><td>Màu giao diện lấy từ token có sẵn. Riêng chứng chỉ dùng bảng màu <code>Certificate · Palette</code> của Figma, mã QR luôn đen trên trắng để quét được</td></tr>
-<tr><td>Ưu tiên tái sử dụng</td><td>Đạt</td><td>Bảy EXTEND, đều bật tắt được theo tenant</td></tr>
+<tr><td>Ưu tiên tái sử dụng</td><td>Đạt</td><td>Bảy EXTEND phía người dùng và một card phía admin, đều bật tắt được theo tenant</td></tr>
 <tr><td>Nhận diện riêng</td><td>Đạt một phần</td><td>Có tên, thông điệp, cấu trúc riêng. Logo tenant chính thức vẫn cần thiết kế</td></tr>
 <tr><td>Dễ tìm khóa học</td><td>Cần kiểm chứng</td><td>Nên thử với 5 tới 8 người học, giao việc “tìm khóa giúp bạn kiểm tra tin tuyển dụng”</td></tr>
-<tr><td>Mua hàng</td><td>Đạt ở mức prototype</td><td>Bấm được trọn luồng cá nhân và tổ chức. Cần thử với người học và người phụ trách đào tạo</td></tr>
+<tr><td>Mua hàng</td><td>Đạt ở mức prototype</td><td>Bấm được trọn luồng cá nhân, tổ chức và quản trị. Cần thử với người học và người phụ trách đào tạo</td></tr>
 <tr><td>Học tiếp</td><td>Đạt ở mức prototype</td><td>Ba điểm chạm bấm được</td></tr>
-<tr><td>Đa thiết bị</td><td>/*RESP*/</td><td>Kiểm tự động 21 màn ở 1440, 820 và 390px, sáng và tối</td></tr>
+<tr><td>Đa thiết bị</td><td>/*RESP*/</td><td>Kiểm tự động 30 màn ở 1440, 820 và 390px, sáng và tối</td></tr>
 <tr><td>Dễ tiếp cận</td><td>Đạt một phần</td><td>Nút và liên kết chính cao từ 40px. Một số cặp màu gốc chưa đạt AA, xem bảng tương phản</td></tr>
 <tr><td>Tách hiện có và đề xuất</td><td>Đạt</td><td>Bảng ở trên, nhãn trên giao diện, thẻ “Dữ liệu mẫu”</td></tr></table></div></div>

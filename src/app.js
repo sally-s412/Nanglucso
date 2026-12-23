@@ -26,7 +26,7 @@ li:'<path d="M16 8C17.5913 8 19.1174 8.63214 20.2426 9.75736C21.3679 10.8826 22 
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const $=s=>document.querySelector(s),app=$('#app'),view=$('#view'),dlg=$('#dlg');
 // Khóa học và danh mục hiện tại chỉ là dữ liệu mô phỏng đồng bộ từ LMS. Giá là giá mẫu.
-const REAL=C.slice(),GID={n4:'n4',n5:'n5',n7:'n7',n9:'n9',cf:'other'},MP={n4:490000,n5:490000,n7:690000,n9:590000,cf:0};
+const REAL=C.slice(),GID={n4:'n4',n5:'n5',n7:'n7',n9:'n9',cf:'other'},MP={n4:490000,n5:490000,n7:690000,n9:null,cf:0};
 REAL.forEach(c=>{c.g=GID[c.id];c.price=MP[c.id];c.cert=c.id!=='cf'});
 const FAKE=Array.from({length:19},(_,i)=>{const g=['n4','n5','n7','n9'][i%4],k=String(i+6).padStart(2,'0');return{id:'x'+k,g,code:'',fake:1,cv:['blue','navy','violet','teal'][i%4],title:'Khóa học mẫu '+k,outcomes:[1,2,3].map(n=>'Kết quả học tập '+n+' sẽ cập nhật khi có nội dung.'),ext:[],overview:['Mô tả ngắn của khóa học sẽ cập nhật khi có nội dung chính thức.'],level:['Introductory','Intermediate','Advanced'][i%3],price:i%6===5?0:390000+(i%5)*100000,cert:i%6!==5,duration:null,start:'2026-12-09',end:'2027-07-31',updated:'2026-11-'+String(28-i).padStart(2,'0'),rating:0,reviews:0,sections:[1,2,3].map(n=>({title:'Phần '+n,lessons:[1,2].map(m=>({id:'x'+k+n+m,title:'Bài học '+n+'.'+m,type:m===1?'video':'interactive'}))}))}});
 const by=Object.fromEntries([...REAL,...FAKE].map(c=>[c.id,c]));
@@ -43,7 +43,7 @@ const P=[{t:'Tự tin học và tìm việc trên môi trường số',d:'Biết
 const LV={Introductory:'Cơ bản',Intermediate:'Trung cấp',Advanced:'Nâng cao'};
 const dm=s=>s.split('-').reverse().join('/');
 
-const cat=()=>S.many?[...REAL,...FAKE]:REAL,vnd=n=>n?n.toLocaleString('vi-VN')+' ₫':'Miễn phí';
+const cat=()=>S.many?[...REAL,...FAKE]:REAL,vnd=(n,z)=>n?(+n).toLocaleString('vi-VN')+' ₫':z||(n===null?'Theo báo giá':'Miễn phí');
 const S={login:false,many:false,pg:1,qty:{},done:{},enr:new Set(),tab:'all',chip:'all',q:'',sort:'new',seg:'ov'};
 const lessons=c=>c.sections.flatMap(s=>s.lessons);
 const pct=c=>{const l=lessons(c);return l.length?Math.round(l.filter(x=>S.done[x.id]).length/l.length*100):0};
@@ -99,12 +99,13 @@ const listing=()=>`<div class="w" style="padding-top:36px"><p class="ov">Danh m�
 <div class="rt" data-k="REUSE · Input"><label class="inp" style="flex:1">${ic('search')}<input id="lq" aria-label="Tìm trong danh sách" placeholder="Tìm khóa học" value="${esc(S.q)}"></label><select class="sel" id="sort" aria-label="Sắp xếp"><option value="new">Mới cập nhật</option><option value="az">Tên A–Z</option><option value="old">Cũ nhất</option></select></div></div>
 <div id="list">${listHTML()}</div></div>`;
 
-function cta(c,full){const e=isE(c),p=pct(c),w=full?'w100':'';if(e||!c.price){const t=!S.login?'Đăng nhập để tham gia':!e?'Tham gia miễn phí':p===100?'Xem lại khóa học':p?'Tiếp tục học':'Bắt đầu học';return `<button class="b L pri ${w}" data-a="cta" data-id="${c.id}">${t} ${ic('arrow')}</button>`}const o=S.who==='cn'&&pend(c.id);if(o)return `<button class="b L pri ${w}" data-a="vo" data-id="${o.id}">Xem đơn hàng</button>`;return `<button class="b L pri ${w}" data-a="buynow" data-id="${c.id}">Mua ngay ${ic('arrow')}</button>`}
-const buybox=c=>{const q=S.qty[c.id]||10,tc=isE(c)?S.forc===c.id:S.who==='tc',o=pend(c.id);if(!c.price&&!isE(c))return `<div class="pr"><b class="h2">Miễn phí</b></div>${cta(c,1)}`;const code='<button class="lk" style="justify-content:center" data-a="code">Đã có mã kích hoạt? Nhập mã</button>';
-if(!tc&&isE(c)||!c.price)return `<div class="pg"><i style="--v:${pct(c)}%"></i>${pct(c)}%</div>${cta(c,1)}${c.price?'<button class="lk" style="justify-content:center" data-a="fororg">Mua cho tổ chức</button>':''}`;
+function cta(c,full){const e=isE(c),p=pct(c),w=full?'w100':'';if(!e&&c.price===null)return `<button class="b L pri ${w}" data-a="quote" data-id="${c.id}">Nhận báo giá ${ic('arrow')}</button>`;if(e||!c.price){const t=!S.login?'Đăng nhập để tham gia':!e?'Tham gia miễn phí':p===100?'Xem lại khóa học':p?'Tiếp tục học':'Bắt đầu học';return `<button class="b L pri ${w}" data-a="cta" data-id="${c.id}">${t} ${ic('arrow')}</button>`}const o=S.who==='cn'&&pend(c.id);if(o)return `<button class="b L pri ${w}" data-a="vo" data-id="${o.id}">Xem đơn hàng</button>`;return `<button class="b L pri ${w}" data-a="buynow" data-id="${c.id}">Mua ngay ${ic('arrow')}</button>`}
+const buybox=c=>{const q=S.qty[c.id]||10,tc=isE(c)?S.forc===c.id:S.who==='tc',o=pend(c.id);if(c.price===0&&!isE(c))return `<div class="pr"><b class="h2">Miễn phí</b></div>${cta(c,1)}`;const code='<button class="lk" style="justify-content:center" data-a="code">Đã có mã kích hoạt? Nhập mã</button>';
+if(isE(c)&&!tc||c.price===0)return `<div class="pg"><i style="--v:${pct(c)}%"></i>${pct(c)}%</div>${cta(c,1)}${c.price!==0?`<button class="lk" style="justify-content:center" data-a="fororg" data-id="${c.id}">Mua cho tổ chức</button>`:''}`;
+if(c.price===null)return `<div data-k="EXTEND · Khối giá"><b class="h2">Theo báo giá</b><p class="c m" style="margin-top:4px">Khóa học này dành cho doanh nghiệp, trường học và trung tâm.</p></div><div class="row sp"><span>Số suất học</span>${step(q,'qty',c.id)}</div><button class="b L pri w100" data-a="quote" data-id="${c.id}">Nhận báo giá ${ic('arrow')}</button>${code}`;
 const P=`<div class="pr" data-k="EXTEND · Khối giá"><b class="h2">${vnd(c.price)}</b>${tc?'<span class="m">/ người học</span>':''}<span class="tag wa">Giá mẫu</span></div><p class="c m" style="margin-top:-8px">Đã bao gồm thuế</p>`;
 if(!tc)return whoSeg()+P+(o?`<div class="note">${ic('clock')}<p>${o.status==='check'?'Đang chờ xác nhận chuyển khoản.':'Bạn có đơn đang chờ chuyển khoản.'}</p></div>${cta(c,1)}`:`${cta(c,1)}<button class="b L out w100" data-a="addcart" data-id="${c.id}">Thêm vào giỏ hàng</button>${code}`);
-return whoSeg()+P+`<div class="row sp"><span>Số suất học</span>${step(q,'qty',c.id)}</div><div class="row sp"><span class="m">Tạm tính</span><b class="t">${vnd(c.price*q)}</b></div><button class="b L pri w100" data-a="buynow" data-id="${c.id}">Mua ngay ${ic('arrow')}</button><div class="two"><button class="b out" data-a="addcart" data-id="${c.id}">Thêm vào giỏ</button><button class="b out" data-a="quote" data-id="${c.id}">Nhận báo giá</button></div>`};
+return whoSeg()+P+`<div class="row sp"><span>Số suất học</span>${step(q,'qty',c.id)}</div><div class="row sp"><span class="m">Tạm tính</span><b class="t">${vnd(c.price*q)}</b></div><button class="b L pri w100" data-a="buynow" data-id="${c.id}">Mua ngay ${ic('arrow')}</button><button class="b L out w100" data-a="addcart" data-id="${c.id}">Thêm vào giỏ hàng</button>`};
 function detail(id){const c=by[id],e=isE(c),p=pct(c),n=lessons(c).length,rel=next(id).slice(0,3);
 const aud=c.fake?'Nội dung sẽ cập nhật theo từng khóa học':c.code?'Học sinh trung cấp và sinh viên cao đẳng':'';
 const outl=c.sections.map((s,i)=>`<details class="card ch" ${i<2?'open':''} data-k="REUSE · Outline"><summary><span class="t">${s.title}</span><span class="row c m" style="flex-wrap:nowrap">${s.lessons.length}&nbsp;bài ${ic('down')}</span></summary>${s.lessons.map(l=>{const d=e&&S.done[l.id],k=l.type==='video'?'Video':l.type==='interactive'?'Bài tương tác':'';return `<button class="ls ${d?'done':''}" ${e?`data-les="${l.id}" data-id="${id}"`:`data-a="cta" data-id="${id}"`}>${ic(!e?'lock':d?'checkc':'circle')}${ic(l.type==='video'?'video':'file')}<span style="flex:1">${l.title}</span><span class="c m">${k}</span></button>`}).join('')}</details>`).join('');
@@ -138,15 +139,15 @@ let page='',io;
 function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}let m=h;const sec=['paths','certificate','schools'].includes(h);if(sec)m='home';
  const id=m.startsWith('course-')?m.slice(7):null;if(id&&!by[id])m='home';
  app.classList.toggle('has-bar',!!id);app.classList.toggle('nobit',/^(cart|checkout|pay|done|order|seats|invite)/.test(m));
- view.innerHTML=m==='dossier'?$('#dossier').innerHTML:header(sec?h:id?'courses':/^cert/.test(m)?'my':m)+(id&&by[id]?detail(id):m==='courses'?listing():m==='my'?my():shop(m)||home())+(id?'':'')+footer();
+ app.classList.toggle('isad',m.startsWith('ad-'));view.innerHTML=m.startsWith('ad-')?admin(m):m==='dossier'?$('#dossier').innerHTML:header(sec?h:id?'courses':/^cert/.test(m)?'my':m)+(id&&by[id]?detail(id):m==='courses'?listing():m==='my'?my():shop(m)||home())+(id?'':'')+footer();
  if(id&&by[id])view.append(view.querySelector('.bar'));
  const bar=$('.bar'),buy=$('.buy .b.pri');if(bar){bar.classList.add('off');io?.disconnect();io=new IntersectionObserver(([e])=>bar.classList.toggle('off',e.isIntersecting));io.observe(buy)}
  if($('#sort'))$('#sort').value=S.sort;
- $('#scr').value=[...$('#scr').options].some(o=>o.value===m)?m:id?'course-n4':'home';
+ $('#scr').value=[...$('#scr').options].some(o=>o.value===m)?m:m.startsWith('ad-course-')?'ad-course-n7':m.startsWith('ad-')?'ad-check':id?'course-n4':'home';
  $('.rv [data-a=login]').setAttribute('aria-pressed',S.login);$('.rv [data-a=many]').setAttribute('aria-pressed',S.many);
  if(top){if(sec)document.getElementById(h).scrollIntoView();else scrollTo({top:0,behavior:'instant'})}page=m}
 document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){e.preventDefault();document.getElementById(j.dataset.j).scrollIntoView()}});
-addEventListener('hashchange',()=>{S.seg='ov';S.forc=null;$('#toast').classList.remove('on');if(dlg.open)dlg.close();render(1)});
+addEventListener('hashchange',()=>{S.seg='ov';S.forc=null;S.ae={};S.cf=null;S.bd=null;$('#toast').classList.remove('on');if(dlg.open)dlg.close();render(1)});
 const go=h=>{if(location.hash==='#'+h){if(dlg.open)dlg.close();render(1)}else location.hash=h};
 document.addEventListener('click',ev=>{const b=ev.target.closest('button,a[href="#paths"],a[href="#schools"],a[href="#certificate"]');if(!b)return;const d=b.dataset;
  if(b.tagName==='A'){if(location.hash===b.getAttribute('href')){ev.preventDefault();render(1)}return}
