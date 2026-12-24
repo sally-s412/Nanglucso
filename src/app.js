@@ -139,7 +139,7 @@ let page='',io;
 function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}let m=h;const sec=['paths','certificate','schools'].includes(h);if(sec)m='home';
  const id=m.startsWith('course-')?m.slice(7):null;if(id&&!by[id])m='home';
  app.classList.toggle('has-bar',!!id);app.classList.toggle('nobit',/^(cart|checkout|pay|done|order|seats|invite)/.test(m));
- app.classList.toggle('isad',m.startsWith('ad-'));view.innerHTML=m.startsWith('ad-')?admin(m):m==='dossier'?$('#dossier').innerHTML:header(sec?h:id?'courses':/^cert/.test(m)?'my':m)+(id&&by[id]?detail(id):m==='courses'?listing():m==='my'?my():shop(m)||home())+(id?'':'')+footer();
+ app.classList.toggle('isad',m.startsWith('ad-'));view.innerHTML=m.startsWith('ad-')?admin(m):m==='dossier'&&$('#dossier')?$('#dossier').innerHTML:header(sec?h:id?'courses':/^cert/.test(m)?'my':m)+(id&&by[id]?detail(id):m==='courses'?listing():m==='my'?my():shop(m)||home())+(id?'':'')+footer();
  if(id&&by[id])view.append(view.querySelector('.bar'));
  const bar=$('.bar'),buy=$('.buy .b.pri');if(bar){bar.classList.add('off');io?.disconnect();io=new IntersectionObserver(([e])=>bar.classList.toggle('off',e.isIntersecting));io.observe(buy)}
  if($('#sort'))$('#sort').value=S.sort;

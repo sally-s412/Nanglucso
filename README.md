@@ -10,3 +10,5 @@ Mở `index.html` bằng trình duyệt, không cần cài đặt hay kết nố
 Giá, đơn hàng, suất học và tiến độ là dữ liệu mẫu. LMS chưa có thanh toán. Prototype không gọi API, không gửi email và không thu tiền.
 
 `handoff.html` là tài liệu Design QA và bàn giao cho dev: Node ID, component, token, trạng thái còn thiếu, responsive, luồng prototype và các điểm chờ PO/BA. Dựng lại bằng `python3 src/handoff.py`.
+
+`index.html` là bản công khai, chạy ở https://nang-luc-so.onrender.com. `noi-bo.html` có thêm hồ sơ thiết kế, chỉ dùng nội bộ. Cả hai đều do `build.py` tạo ra.
