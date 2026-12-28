@@ -278,7 +278,7 @@ img,svg{display:block}img{max-width:100%}
 .m{color:var(--text-muted)}.c{font-size:13px;line-height:20px}
 .lk{color:var(--text-link);font-weight:500;display:inline-flex;align-items:center;gap:4px;min-height:44px}.lk:hover{text-decoration:underline}
 .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sp{justify-content:space-between}
-.sec{padding-top:64px}
+.sec{padding-top:64px}.aud .row{flex-wrap:nowrap;gap:16px;margin-bottom:20px}.aud h2{font-size:28px;line-height:40px;font-weight:600}.aud .lk{flex:none}.aud+.aud{padding-top:48px}
 .card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:16px;box-shadow:0 8px 24px var(--effect-shadow);padding:24px}
 
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:500 15px/22px "Be Vietnam Pro",sans-serif;white-space:nowrap;border:1px solid transparent;transition:background .15s}
@@ -462,7 +462,7 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
  .cmp{grid-template-columns:1fr}
 }
 @container app (max-width:640px){
- .w{padding:0 16px}.sec{padding-top:48px}
+ .w{padding:0 16px}.sec{padding-top:48px}.aud h2{font-size:22px;line-height:32px}
  .hd .w{height:60px;gap:4px}.logo{gap:8px}.hd .ctl{gap:0}.hd .ctl .lang{display:none}.hd .ctl .ib{width:40px}.menu{height:38px;margin-left:4px!important;padding:0 12px;gap:8px;font-size:14px}
  .dsp,.h1{font-size:26px;line-height:34px}.h2{font-size:22px;line-height:30px}
  .hero{padding:24px 20px;margin-top:16px}.hero .dsp{font-size:28px;line-height:36px;font-weight:700}.hero p:not(.eye){font-size:15px;line-height:24px}.hero .row{margin-top:20px}.hero .row .b{width:100%}
@@ -645,11 +645,13 @@ const G=[
 const grp=id=>G.find(g=>g.id===by[id].g)?.name||'Kỹ năng khác';
 const P=[{t:'Tự tin học và tìm việc trên môi trường số',d:'Biết nguồn nào đáng tin, rồi phối hợp và giới thiệu bản thân chuyên nghiệp.',c:['n4','n5']},
  {t:'Làm việc nhanh hơn với AI và tự động hóa',d:'Dùng AI có kiểm chứng, sau đó để công cụ làm thay những thao tác lặp lại.',c:['n7','n9']}];
+// Nhóm khóa theo đối tượng: là danh mục khóa học của LMS, dữ liệu mẫu.
+const AU=[{id:'sv',name:'Sinh viên và người tìm việc',c:['n4','n5','n7','n9']},{id:'vp',name:'Nhân viên văn phòng',c:['n5','n9','n7','n4']}];
 const LV={Introductory:'Nhập môn',Intermediate:'Trung cấp',Advanced:'Nâng cao'};
 const dm=s=>s.split('-').reverse().join('/');
 
 const cat=()=>S.many?[...REAL,...FAKE]:REAL,vnd=(n,z)=>n?(+n).toLocaleString('vi-VN')+' ₫':z||(n===null?'Theo báo giá':'Miễn phí');
-const S={login:false,many:false,pg:1,qty:{},done:{},enr:new Set(),tab:'all',chip:'all',q:'',lv:[],pr:'',seg:'ov'};
+const S={login:false,many:false,pg:1,qty:{},done:{},enr:new Set(),tab:'all',chip:'all',q:'',lv:[],pr:'',au:'',seg:'ov'};
 const lessons=c=>c.sections.flatMap(s=>s.lessons);
 const pct=c=>{const l=lessons(c);return l.length?Math.round(l.filter(x=>S.done[x.id]).length/l.length*100):0};
 const isE=c=>S.login&&S.enr.has(c.id);
@@ -682,7 +684,7 @@ const gl=g=>{const L=cat().filter(c=>c.g===g.id);return L.length===1?'course-'+L
 function home(){const L=cat().filter(c=>S.tab==='all'?c.g!=='other'&&!(S.many&&!c.fake):c.g===S.tab).slice(0,S.many?8:4);return `<div class="w">
 <section class="hero" data-k="REUSE · Hero card"><div><p class="eye">${ic('book','s')} SotaTek Education · Năng lực số</p><h1 class="dsp">Phát triển năng lực số <em>trong kỷ nguyên AI</em></h1><p>Khóa học thực hành về thông tin, phối hợp trực tuyến, AI và tự động hóa. Mua cho bản thân để học ngay, hoặc mua theo suất cho doanh nghiệp, trường học và trung tâm.</p><div class="row"><a class="b L pri" href="#courses">Khám phá khóa học ${ic('arrow')}</a><a class="b L ond" href="#schools">Mua cho tổ chức</a></div></div>
 <div class="goal" data-k="RECOMPOSE · Chọn mục tiêu"><h2 class="t">Bạn muốn làm tốt việc gì?</h2>${G.map(g=>`<a class="gr" href="#${gl(g)}"><span class="ic">${ic(g.ic)}</span><span><b class="t" style="display:block">${g.goal}</b><span class="m c">${g.sub}</span></span>${ic('right')}</a>`).join('')}</div></section>
-${S.many?`<section class="sec"><p class="ov">Nổi bật</p><h2 class="dsp">Khóa học nổi bật</h2><div class="grid sl" style="margin-top:20px">${REAL.filter(c=>c.g!=='other').map(c=>card(c)).join('')}</div></section>`:''}<section class="sec"><p class="ov">Danh mục</p><h2 class="dsp">Khám phá khóa học</h2>
+${S.many?`<section class="sec"><p class="ov">Nổi bật</p><h2 class="dsp">Khóa học nổi bật</h2><div class="grid sl" style="margin-top:20px">${REAL.filter(c=>c.g!=='other').map(c=>card(c)).join('')}</div></section>`:''}${AU.map(a=>`<section class="sec aud"><div class="row sp"><h2>Khóa học dành cho ${a.name[0].toLowerCase()+a.name.slice(1)}</h2><a class="lk" href="#aud-${a.id}" aria-label="Xem thêm khóa học dành cho ${a.name[0].toLowerCase()+a.name.slice(1)}">Xem thêm ${ic('right','s')}</a></div><div class="grid sl">${a.c.map(i=>card(by[i])).join('')}</div></section>`).join('')}<section class="sec"><p class="ov">Danh mục</p><h2 class="dsp">Khám phá khóa học</h2>
 <div class="tabs" role="tablist" aria-label="Nhóm năng lực" data-k="RECONFIGURE · Category tabs">${[['all','Tất cả'],...G.map(g=>[g.id,g.name])].map(([i,t])=>`<button role="tab" data-tab="${i}" aria-selected="${S.tab===i}">${t}</button>`).join('')}</div>
 <div class="${L.length>1?'grid sl':''}">${L.length>1?L.map(c=>card(c)).join(''):L.map(wide).join('')}</div><div style="text-align:right;margin-top:8px"><a class="lk" href="#courses">Tất cả khóa học ${ic('right','s')}</a></div></section>
 <section class="sec" id="paths"><p class="ov">Lộ trình gợi ý</p><h2 class="dsp">Học tiếp khóa nào là hợp lý?</h2>
@@ -696,7 +698,7 @@ ${S.many?`<section class="sec"><p class="ov">Nổi bật</p><h2 class="dsp">Khó
 
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function results(){let L=cat().filter(c=>S.chip==='all'||c.g===S.chip);if(S.q)L=L.filter(c=>norm([c.title,grp(c.id),...c.outcomes].join(' ')).includes(norm(S.q)));
+function results(){let L=cat().filter(c=>S.chip==='all'||c.g===S.chip);if(S.au)L=L.filter(c=>AU.find(a=>a.id===S.au).c.includes(c.id));if(S.q)L=L.filter(c=>norm([c.title,grp(c.id),...c.outcomes].join(' ')).includes(norm(S.q)));
  L=[...L].sort((a,b)=>b.updated.localeCompare(a.updated)).sort((a,b)=>(a.g==='other')-(b.g==='other'));if(S.lv.length)L=L.filter(c=>S.lv.includes(c.level));return byPrice(L,S.pr)}
 // ---- Bộ lọc dùng chung cho danh sách khóa học và bảng khóa học của admin ----
 const byPrice=(L,p)=>p==='free'?L.filter(c=>c.price===0):p?[...L].sort((a,b)=>p==='asc'?a.price-b.price:b.price-a.price):L;
@@ -710,7 +712,7 @@ function fset(k,v,on){const A=k.startsWith('a_'),o=A?S.aflt:S,n=A?k.slice(2):k;i
 function fsync(){S.pg=1;if($('#list'))$('#list').innerHTML=listHTML();if($('#acl')&&S.aflt)$('#acl').innerHTML=acl(aList());
  document.querySelectorAll('[data-flt]').forEach(i=>{const k=i.dataset.flt,v=k.startsWith('a_')?S.aflt[k.slice(2)]:S[k];i.checked=Array.isArray(v)?v.includes(i.value):v===i.value;i.closest('.flt')?.classList.toggle('on',!!v.length)});
  $('.fbt')?.classList.toggle('on',!!(S.lv.length||S.pr));if($('#fsn'))$('#fsn').textContent=`Xem ${results().length} khóa học`}
-const PS=12;const listHTML=()=>{const all=results(),n=Math.ceil(all.length/PS);S.pg=Math.min(S.pg,n||1);const L=all.slice((S.pg-1)*PS,S.pg*PS);return `<div class="row fr"><p class="m" role="status">${all.length} khóa học${S.q?` cho “${esc(S.q)}”`:''}</p>${ftags(FL())}</div>`+(all.length===1&&L[0].outcomes.length?wide(L[0]):L.length?`<div class="grid">${L.map(c=>card(c)).join('')}</div>${n>1?`<nav class="pgn" aria-label="Phân trang" data-k="REUSE · Pagination">${Array.from({length:n},(_,i)=>`<button data-pg="${i+1}" ${S.pg===i+1?'aria-current="page"':''} aria-label="Trang ${i+1}">${i+1}</button>`).join('')}</nav>`:''}`:`<div class="card empty"><span class="ic">${ic('search')}</span><h2 class="h3">Chưa có khóa học phù hợp</h2><p class="m">${S.lv.length||S.pr?'Thử bỏ bớt bộ lọc hoặc chọn nhóm khác.':'Thử từ khóa ngắn hơn, ví dụ “AI”, “biểu mẫu” hoặc “tuyển dụng”.'}</p><button class="b sof" data-a="clear">Xem tất cả khóa học</button></div>`)};
+const PS=12;const listHTML=()=>{const all=results(),n=Math.ceil(all.length/PS);S.pg=Math.min(S.pg,n||1);const L=all.slice((S.pg-1)*PS,S.pg*PS);return `<div class="row fr"><p class="m" role="status">${all.length} khóa học${S.q?` cho “${esc(S.q)}”`:''}</p>${ftags([['au','Dành cho',AU.map(a=>[a.id,a.name]),S.au],...FL()])}</div>`+(all.length===1&&L[0].outcomes.length?wide(L[0]):L.length?`<div class="grid">${L.map(c=>card(c)).join('')}</div>${n>1?`<nav class="pgn" aria-label="Phân trang" data-k="REUSE · Pagination">${Array.from({length:n},(_,i)=>`<button data-pg="${i+1}" ${S.pg===i+1?'aria-current="page"':''} aria-label="Trang ${i+1}">${i+1}</button>`).join('')}</nav>`:''}`:`<div class="card empty"><span class="ic">${ic('search')}</span><h2 class="h3">Chưa có khóa học phù hợp</h2><p class="m">${S.lv.length||S.pr||S.au?'Thử bỏ bớt bộ lọc hoặc chọn nhóm khác.':'Thử từ khóa ngắn hơn, ví dụ “AI”, “biểu mẫu” hoặc “tuyển dụng”.'}</p><button class="b sof" data-a="clear">Xem tất cả khóa học</button></div>`)};
 const listing=()=>`<div class="w" style="padding-top:36px"><p class="ov">Danh mục</p><h1 class="dsp">Tất cả khóa học</h1>
 <div class="tb"><div class="chips" data-k="REUSE · Chip">${[['all','Tất cả'],...G.map(g=>[g.id,g.name]),['other','Kỹ năng khác']].map(([i,t])=>`<button class="chip" data-chip="${i}" aria-pressed="${S.chip===i}">${t}</button>`).join('')}</div>
 <div class="rt" data-k="REUSE · Input"><label class="inp" style="flex:1">${ic('search')}<input id="lq" aria-label="Tìm trong danh sách" placeholder="Tìm khóa học" value="${esc(S.q)}"></label>${FL().map(f=>flt(...f)).join('')}<button class="b out fbt ${S.lv.length||S.pr?'on':''}" data-a="fopen">${ic('filter','s')} Bộ lọc</button></div></div>
@@ -932,7 +934,7 @@ const digits=s=>+String(s||'').replace(/\D/g,'')||0;
 
 // ---- Khóa học: thêm giá bán vào form hiện có ----
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const pmode=c=>c.price?'ny':'mp',PM={ny:['Giá niêm yết','Cá nhân mua ngay. Tổ chức mua số lượng lớn có thể nhận báo giá.'],mp:['Miễn phí','Hệ thống tạo đơn 0 ₫ và mở khóa ngay, không cần chuyển khoản.']};
+const pmode=c=>c.price?'ny':'mp',PM={ny:['Giá niêm yết','Cá nhân mua ngay. Tổ chức nhận báo giá.'],mp:['Miễn phí','Hệ thống tạo đơn 0 ₫ và mở khóa ngay, không cần chuyển khoản.']};
 const pcell=c=>c.price?`<b>${vnd(c.price)}</b>`:'Miễn phí';
 const AF0=()=>({g:[],lv:[],ty:[],pr:'',st:[]});S.aflt=AF0();
 const AFL=()=>[['a_g','Danh mục',[...G.map(g=>[g.id,g.name]),['other','Kỹ năng khác']],S.aflt.g],['a_lv','Trình độ',LVS(),S.aflt.lv],['a_ty','Loại',[['pub','Public'],['pri','Private']],S.aflt.ty],['a_pr','Giá',PR,S.aflt.pr],['a_st','Trạng thái',[['on','Hoạt động'],['off','Không hoạt động']],S.aflt.st]];
@@ -973,7 +975,7 @@ const AACT=(d,keep)=>({aold(){toast('Phần có sẵn của LMS, không thay đ�
 const grabQ=o=>{const f=$('#qf');if(f)o.until=new FormData(f).get('until')};
 
 
-function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}let m=h;const sec=['paths','certificate','schools'].includes(h);if(sec)m='home';
+function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}if(top){S.au='';if(h.startsWith('aud-')){Object.assign(S,{au:h.slice(4),chip:'all',q:'',lv:[],pr:'',pg:1})}}if(h.startsWith('aud-'))h='courses';let m=h;const sec=['paths','certificate','schools'].includes(h);if(sec)m='home';
  const id=m.startsWith('course-')?m.slice(7):null;if(id&&!by[id])m='home';
  app.classList.toggle('has-bar',!!id);app.classList.toggle('nobit',/^(cart|checkout|pay|done|order|seats|invite)/.test(m));
  app.classList.toggle('isad',m.startsWith('ad-'));view.innerHTML=m.startsWith('ad-')?admin(m):m==='dossier'&&$('#dossier')?$('#dossier').innerHTML:header(sec?h:id?'courses':/^cert/.test(m)?'my':m)+(id&&by[id]?detail(id):m==='courses'?listing():m==='my'?my():shop(m)||home())+(id?'':'')+footer();
@@ -1000,7 +1002,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a[href=
  ({notes(){const on=app.classList.toggle('notes');b.setAttribute('aria-pressed',on)},login(){setLogin(!S.login);keep()},many(){S.many=!S.many;S.pg=1;keep();toast(S.many?'Thêm 19 khóa giả để kiểm tra bố cục':'Trở lại 5 khóa đồng bộ từ LMS')},
  fin(){if(!S.login)setLogin(true);S.enr.add(cid||'n4');lessons(by[cid||'n4']).forEach(l=>S.done[l.id]=1);keep();finish(cid||'n4')},
  theme(){const k=app.classList.toggle('dark');app.classList.toggle('light',!k);keep()},lang(){toast('Bản tiếng Anh xem trong Figma')},bit(){toast('Mở Gia sư Bit')},share(){navigator.clipboard?.writeText(location.href).catch(()=>{});toast('Đã sao chép đường dẫn')},
- auth(){S.after=null;auth(cid)},dologin(){const f=S.after;S.after=null;S.login=true;dlg.close();if(f)f();else{setLogin(true);go('home')}toast('Đã đăng nhập')},close(){dlg.close()},clear(){S.q='';S.chip='all';S.lv=[];S.pr='';render()},fopen(){open(fsheet())},funo(){fset(d.k,d.v,false);fsync()},fclr(){if($('#acl'))S.aflt=AF0();else{S.lv=[];S.pr=''}fsync()},find(){go('courses');setTimeout(()=>$('#lq')?.focus(),60)},
+ auth(){S.after=null;auth(cid)},dologin(){const f=S.after;S.after=null;S.login=true;dlg.close();if(f)f();else{setLogin(true);go('home')}toast('Đã đăng nhập')},close(){dlg.close()},clear(){S.q='';S.chip='all';S.lv=[];S.pr='';S.au='';render()},fopen(){open(fsheet())},funo(){fset(d.k,d.v,false);fsync()},fclr(){if($('#acl'))S.aflt=AF0();else{S.lv=[];S.pr='';S.au=''}fsync()},find(){go('courses');setTimeout(()=>$('#lq')?.focus(),60)},
  menu(){open(`<h2 class="h3">${S.login?'Tài khoản':'Menu'}</h2><div class="mn" style="margin-top:12px"><button data-go="courses">Khóa học</button><button data-go="paths">Lộ trình</button>${S.login?'<button data-go="my">Khóa học của tôi</button><button data-go="certs">Chứng chỉ của tôi</button><button data-go="orders">Đơn hàng</button>'+(Object.keys(S.seats).length?'<button data-go="seats">Suất học của tổ chức</button>':''):''}<button data-go="schools">Dành cho tổ chức</button><button data-a="lang">Ngôn ngữ: Tiếng Việt</button></div>${S.login?'':'<button class="b L pri w100" style="margin-top:20px" data-a="auth">Đăng nhập / Đăng ký</button>'}`)},
  cta(){const c=by[d.id];if(!S.login){S.after=null;return auth(d.id)}if(!isE(c)){mk([{id:c.id,q:1}],'free','free');keep();return toast('Đã tạo đơn 0 ₫ và mở khóa học')}S.seg='ct';render();$('.dl').scrollIntoView();},orgbuy(){S.who='tc';go('courses')},...ACT(d,keep,b)}[d.a]||(()=>{}))()});
 document.addEventListener('input',e=>{if(e.target.id==='lq'){S.q=e.target.value;S.pg=1;$('#list').innerHTML=listHTML()}if(e.target.dataset.flt){fset(e.target.dataset.flt,e.target.value,e.target.checked);fsync()}});

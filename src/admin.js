@@ -70,7 +70,7 @@ const digits=s=>+String(s||'').replace(/\D/g,'')||0;
 
 // ---- Khóa học: thêm giá bán vào form hiện có ----
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const pmode=c=>c.price?'ny':'mp',PM={ny:['Giá niêm yết','Cá nhân mua ngay. Tổ chức mua số lượng lớn có thể nhận báo giá.'],mp:['Miễn phí','Hệ thống tạo đơn 0 ₫ và mở khóa ngay, không cần chuyển khoản.']};
+const pmode=c=>c.price?'ny':'mp',PM={ny:['Giá niêm yết','Cá nhân mua ngay. Tổ chức nhận báo giá.'],mp:['Miễn phí','Hệ thống tạo đơn 0 ₫ và mở khóa ngay, không cần chuyển khoản.']};
 const pcell=c=>c.price?`<b>${vnd(c.price)}</b>`:'Miễn phí';
 const AF0=()=>({g:[],lv:[],ty:[],pr:'',st:[]});S.aflt=AF0();
 const AFL=()=>[['a_g','Danh mục',[...G.map(g=>[g.id,g.name]),['other','Kỹ năng khác']],S.aflt.g],['a_lv','Trình độ',LVS(),S.aflt.lv],['a_ty','Loại',[['pub','Public'],['pri','Private']],S.aflt.ty],['a_pr','Giá',PR,S.aflt.pr],['a_st','Trạng thái',[['on','Hoạt động'],['off','Không hoạt động']],S.aflt.st]];
