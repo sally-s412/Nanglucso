@@ -21,5 +21,5 @@ h=s('index.src.html')
 for k,v in {'/*ICON*/':uri('logo-nls-light.svg'),'/*FONTS*/':fonts,'/*TOKENS*/':tok,'/*CSS*/':s('app.css'),'/*DOSSIER*/':dos,'/*COURSES*/':js(json.loads(s('courses.json'))),'/*ASSETS*/':js(A),'/*IG*/':(R/'assets/instagram.path').read_text().strip(),'/*JS*/':s('app.js').replace('/*SHOP*/',s('shop.js')).replace('/*ADMIN*/',s('admin.js'))}.items():h=h.replace(k,v)
 (R/'noi-bo.html').write_text(h)  # bản đầy đủ, có hồ sơ thiết kế
 # index.html là bản công khai: bỏ hồ sơ thiết kế
-pub,a=re.subn(r'<template id="dossier">.*?</template>\n?','',h,flags=re.S);pub,b=re.subn(r'<option value="dossier">[^<]*</option>','',pub);pub,c=re.subn(r'<optgroup label="[^"]*"></optgroup>','',pub);assert a==b==1
+pub,a=re.subn(r'<template id="dossier">.*?</template>\n?','',h,flags=re.S);pub,b=re.subn(r'<option value="dossier">[^<]*</option>','',pub);pub,c=re.subn(r'<optgroup label="[^"]*"></optgroup>','',pub);pub,d=re.subn(r'<a href="#dossier">[^<]*</a>','',pub);assert a==b==d==1
 (R/'index.html').write_text(pub);print(len(h)//1024,'KB, tương phản nút',round(cr,2))
