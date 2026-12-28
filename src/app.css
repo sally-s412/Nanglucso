@@ -354,3 +354,4 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
 .fbt{display:none}.fs{border:0;margin:16px 0 0;padding:0}.fs .flo{padding:0 8px;margin:0 -8px}
 .abr .flt summary{height:48px}.abr .fp{right:auto;left:0}
 @container app (max-width:640px){.tb .rt{flex-wrap:wrap}.tb .rt .inp{flex:1 1 100%!important;max-width:none}.tb .flt{display:none}.fbt{display:flex;width:100%}.abr .flt{flex:1 1 40%!important}.abr .flt summary{justify-content:space-between}}
+.hts{border:0;padding:0;margin:24px 0 0;display:grid;gap:12px;justify-items:start}.hts legend{padding:0;margin-bottom:8px;font-weight:500;color:var(--text-heading)}.htr{display:flex;gap:12px;width:100%;align-items:flex-start}.htr .fl{flex:1;min-width:0}.htr .b{flex:none;margin-top:4px}
