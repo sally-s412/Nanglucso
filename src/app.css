@@ -356,3 +356,4 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
 @container app (max-width:640px){.tb .rt{flex-wrap:wrap}.tb .rt .inp{flex:1 1 100%!important;max-width:none}.tb .flt{display:none}.fbt{display:flex;width:100%}.abr .flt{flex:1 1 40%!important}.abr .flt summary{justify-content:space-between}}
 .hts{border:0;padding:0;margin:24px 0 0;display:grid;gap:12px;justify-items:start}.hts legend{padding:0;margin-bottom:8px;font-weight:500;color:var(--text-heading)}.htr{display:flex;gap:12px;width:100%;align-items:flex-start}.htr .fl{flex:1;min-width:0}.htr .b{flex:none;margin-top:4px}
 .hsh{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0}.hsh .tag{margin:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;height:auto;min-height:26px}
+.dh>div>p{margin-bottom:10px}.dh .hsh{margin-top:16px}
