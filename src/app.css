@@ -346,3 +346,11 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
 
 .cim{display:block;width:100%;height:auto;aspect-ratio:1123/794;object-fit:cover;border-radius:8px}.cim.big{max-width:900px;margin:0 auto}
 @container app (max-width:640px){.kv dt{flex:0 1 auto}.kv dd{flex:none;max-width:68%}}
+/* Bộ lọc khóa học, theo khối 04 trong Figma */
+.flt{position:relative}.flt summary{height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;border:1px solid var(--border-input);border-radius:12px;background:var(--surface-input);color:var(--text-heading);font-weight:500;cursor:pointer;list-style:none;white-space:nowrap}.flt summary::-webkit-details-marker{display:none}.flt[open] summary .i{transform:rotate(180deg)}.flt.on summary,.fbt.on{border-color:var(--brand-primary);background:var(--surface-selected);color:var(--text-link)}
+.fp{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:216px;padding:8px;border:1px solid var(--border-raised);border-radius:12px;background:var(--surface-raised);box-shadow:0 12px 32px var(--effect-shadow-strong)}
+.flo{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;color:var(--text-body)}.flo:hover{background:var(--surface-hover)}.flo:has(:checked){background:var(--surface-selected);color:var(--text-heading);font-weight:500}.flo input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--brand-primary)}
+.fr{gap:4px 16px;margin-bottom:12px;min-height:44px}.fti{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--text-link);font-weight:500}.fti:hover{text-decoration:underline}
+.fbt{display:none}.fs{border:0;margin:16px 0 0;padding:0}.fs .flo{padding:0 8px;margin:0 -8px}
+.abr .flt summary{height:48px}.abr .fp{right:auto;left:0}
+@container app (max-width:640px){.tb .rt{flex-wrap:wrap}.tb .rt .inp{flex:1 1 100%!important;max-width:none}.tb .flt{display:none}.fbt{display:flex;width:100%}.abr .flt{flex:1 1 40%!important}.abr .flt summary{justify-content:space-between}}
