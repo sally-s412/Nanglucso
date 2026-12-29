@@ -334,8 +334,6 @@ img,svg{display:block}img{max-width:100%}
 .hero .dsp{color:var(--text-on-dark);margin:16px 0 12px;font-size:44px;line-height:56px}.hero .dsp em{font-style:normal;color:var(--brand-blue-light);display:block}
 .hero p:not(.eye){color:var(--text-on-dark-muted);font-size:16px;line-height:27px;max-width:54ch}
 .hero .row{margin-top:28px}
-.goal{margin-top:40px;background:var(--surface-card-solid);border:1px solid var(--border-card);border-radius:16px;padding:24px 20px 16px;color:var(--text-body);box-shadow:0 8px 24px var(--effect-shadow)}
-.goal h2{color:var(--text-heading);padding:0 12px 10px;font-size:22px;line-height:32px}.goal>div{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
 .lh{background:radial-gradient(70% 90% at 92% 78%,#2450d8cc 0%,#2450d800 100%),radial-gradient(60% 80% at 38% 0%,#1e43c980 0%,#1e43c900 100%),#061236;color:var(--text-on-dark);overflow:hidden}
 .lw{max-width:1440px;margin:auto;min-height:640px;padding:0 0 0 80px;display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);align-items:center;gap:32px}
 .lt h1{margin:20px 0;font-size:44px;line-height:56px;font-weight:600}.lt em{font-style:normal;display:block;color:var(--brand-blue-light)}
@@ -346,10 +344,7 @@ img,svg{display:block}img{max-width:100%}
 .lv .ph{position:absolute;right:16px;top:138px;width:182px;border:7px solid #0b1020;border-radius:28px;box-shadow:0 24px 60px #020a2499}
 .lv .ce{position:absolute;left:-30px;bottom:0;width:230px;border-radius:8px;transform:rotate(-4deg);box-shadow:0 16px 40px #020a2466}
 .lv i{position:absolute;border-radius:28%;width:52px;height:52px;right:42px;top:-8px;background:#fbbf24}.lv i:nth-of-type(2){width:26px;height:26px;right:18px;top:62px;background:#6f93fa}.lv i:nth-of-type(3){width:20px;height:20px;right:112px;top:-20px;background:#416ff4}.lv i:nth-of-type(4){width:18px;height:18px;left:214px;top:auto;bottom:12px;background:#fbbf24}.lv i:nth-of-type(5){width:12px;height:12px;left:240px;top:auto;bottom:0;background:#a9c1ff}
-.gr{display:grid;grid-template-columns:44px 1fr 20px;gap:14px;align-items:center;width:100%;padding:12px;border-radius:12px;min-height:68px}
-.gr:nth-child(2)::before{display:none}.gr:hover{background:var(--surface-hover)}.gr+.gr{position:relative}.gr+.gr::before{content:"";position:absolute;inset:-1px 12px auto;border-top:1px solid var(--border-subtle)}
 .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-primary-soft);color:var(--brand-on-soft);display:grid;place-items:center;flex:none}
-.gr>.i{color:var(--icon-muted)}
 
 /* Tabs gạch chân + thẻ khóa học */
 .tabs{display:flex;gap:32px;border-bottom:1px solid var(--border-strong);overflow-x:auto;scrollbar-width:none;margin:20px 0}
@@ -470,7 +465,6 @@ dialog .cen{text-align:center;display:grid;justify-items:center;gap:12px}
  .hd .w{height:60px;gap:4px}.logo{gap:8px}.hd .ctl{gap:0}.hd .ctl .lang{display:none}.hd .ctl .ib{width:40px}.menu{height:38px;margin-left:4px!important;padding:0 12px;gap:8px;font-size:14px}
  .dsp,.h1{font-size:26px;line-height:34px}.h2{font-size:22px;line-height:30px}
  .hero{padding:24px 20px;margin-top:16px}.hero .dsp{font-size:28px;line-height:36px;font-weight:700}.hero p:not(.eye){font-size:15px;line-height:24px}.hero .row{margin-top:20px}.hero .row .b{width:100%}
- .goal{margin-top:24px;padding:16px 4px 4px}.goal h2{font-size:20px;line-height:28px}.goal>div{grid-template-columns:1fr}.gr+.gr::before{display:block}
  .lw{min-height:0;grid-template-columns:minmax(0,1fr);padding:28px 20px 0;gap:32px}.lt h1{margin:12px 0;font-size:clamp(22px,7cqw,27px);line-height:1.3;font-weight:700}.lt p:not(.eye){font-size:15px;line-height:24px}.lt .row{margin-top:20px}.lt .row .b{width:100%}
  .lv{width:350px;height:290px;zoom:1}.br{top:0;width:300px}.br u{zoom:.7}.lv .ph{right:0;top:46px;width:112px;border-width:4px;border-radius:18px}.lv .ce{left:14px;bottom:20px;width:150px}.lv i{width:30px;height:30px;right:6px;top:-4px}.lv i:nth-of-type(n+2){display:none}
  .tabs{gap:24px;margin-inline:-16px;padding-inline:16px}
@@ -647,10 +641,10 @@ const by=Object.fromEntries([...REAL,...FAKE].map(c=>[c.id,c]));
 
 // Biên tập nội dung (cấu hình tĩnh ở frontend/CMS, không cần API mới)
 const G=[
- {id:'n4',name:'Tìm và kiểm chứng thông tin',goal:'Tìm thông tin đáng tin cậy',sub:'Tài liệu kỹ thuật, video hướng dẫn, tin tuyển dụng',ic:'search'},
- {id:'n5',name:'Phối hợp trực tuyến',goal:'Làm việc nhóm từ xa chuyên nghiệp',sub:'Họp trực tuyến, nhóm chat, bảng công việc, CV số',ic:'users'},
- {id:'n7',name:'Ứng dụng AI',goal:'Dùng AI đúng cách khi học và làm',sub:'Viết câu lệnh, kiểm tra kết quả, bảo vệ dữ liệu',ic:'bulb'},
- {id:'n9',name:'Tự động hóa',goal:'Bớt thời gian cho việc lặp lại',sub:'Biểu mẫu, bảng tính, luồng tự động không cần lập trình',ic:'clock'}];
+ {id:'n4',name:'Tìm và kiểm chứng thông tin'},
+ {id:'n5',name:'Phối hợp trực tuyến'},
+ {id:'n7',name:'Ứng dụng AI'},
+ {id:'n9',name:'Tự động hóa'}];
 const grp=id=>G.find(g=>g.id===by[id].g)?.name||'Kỹ năng khác';
 // Thứ tự gợi ý khóa tiếp theo do Admin sắp, dữ liệu mẫu.
 const NX=[['n4','n5'],['n7','n9']];
@@ -691,10 +685,8 @@ const footer=()=>`<div class="bit"><button data-a="bit" aria-label="Mở Gia sư
 <div><h2 class="t">Mạng xã hội</h2><div class="so"><a href="https://www.facebook.com/sotatekeducation" aria-label="Facebook">${ic('fb')}</a><a href="https://www.linkedin.com/company/sotatek-education" aria-label="LinkedIn">${ic('li')}</a><a href="https://www.instagram.com/sotatek.education" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="${IG}"/></svg></a></div></div></div>
 <div class="bt row sp c m"><span>© Bản quyền 2026 SotaTekEdu | Bảo lưu mọi quyền.</span><span class="row" style="gap:8px"><b class="bdg">PROTECTED</b><b class="bdg d">DMCA</b></span></div></div></footer>`;
 
-const gl=g=>{const L=cat().filter(c=>c.g===g.id);return L.length===1?'course-'+L[0].id:'cat-'+g.id};
 function home(){const L=cat().filter(c=>S.tab==='all'?c.g!=='other'&&!(S.many&&!c.fake):c.g===S.tab).slice(0,S.many?8:4);return `<section class="lh" data-k="RECOMPOSE · Hero Năng lực số"><div class="lw"><div class="lt"><p class="eye">SotaTek Education · Năng lực số</p><h1>Làm chủ công cụ số, <em>tự tin hơn trong công việc</em></h1><p>Học tìm thông tin đáng tin cậy, làm việc nhóm từ xa, dùng AI đúng cách và tự động hóa việc lặp lại.</p><div class="row"><a class="b L pri" href="#courses">Khám phá Năng lực số ${ic('arrow')}</a><a class="b L ond" href="#schools">Mua cho tổ chức</a></div></div>
 <div class="lv" aria-hidden="true"><div class="br"><u></u><img src="${A.herod}" alt=""></div><img class="ce" src="${A.cert}" alt=""><img class="ph" src="${A.herom}" alt=""><i></i><i></i><i></i><i></i><i></i></div></div></section><div class="w">
-<section class="goal" data-k="RECOMPOSE · Chọn mục tiêu"><h2>Bạn muốn làm tốt việc gì?</h2><div>${G.map(g=>`<a class="gr" href="#${gl(g)}"><span class="ic">${ic(g.ic)}</span><span><b class="t" style="display:block">${g.goal}</b><span class="m c">${g.sub}</span></span>${ic('right')}</a>`).join('')}</div></section>
 ${S.many?`<section class="sec"><p class="ov">Nổi bật</p><h2 class="dsp">Khóa học nổi bật</h2><div class="grid sl" style="margin-top:20px">${REAL.filter(c=>c.g!=='other').map(c=>card(c)).join('')}</div></section>`:''}${AU.map(a=>`<section class="sec aud"><div class="row sp"><h2>Khóa học dành cho ${a.name[0].toLowerCase()+a.name.slice(1)}</h2><a class="lk" href="#aud-${a.id}" aria-label="Xem thêm khóa học dành cho ${a.name[0].toLowerCase()+a.name.slice(1)}">Xem thêm ${ic('right','s')}</a></div><div class="grid sl">${a.c.map(i=>card(by[i])).join('')}</div></section>`).join('')}<section class="sec"><p class="ov">Danh mục</p><h2 class="dsp">Khám phá khóa học</h2>
 <div class="tabs" role="tablist" aria-label="Nhóm năng lực" data-k="RECONFIGURE · Category tabs">${[['all','Tất cả'],...G.map(g=>[g.id,g.name])].map(([i,t])=>`<button role="tab" data-tab="${i}" aria-selected="${S.tab===i}">${t}</button>`).join('')}</div>
 <div class="${L.length>1?'grid sl':''}">${L.length>1?L.map(c=>card(c)).join(''):L.map(wide).join('')}</div><div style="text-align:right;margin-top:8px"><a class="lk" href="#courses">Tất cả khóa học ${ic('right','s')}</a></div></section>
@@ -986,7 +978,7 @@ const AACT=(d,keep)=>({aold(){toast('Phần có sẵn của LMS, không thay đ�
 const grabQ=o=>{const f=$('#qf');if(f)o.until=new FormData(f).get('until')};
 
 
-function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}if(top){S.au='';if(h.startsWith('aud-')){Object.assign(S,{au:h.slice(4),chip:'all',q:'',lv:[],pr:'',pg:1})}}if(h.startsWith('aud-'))h='courses';let m=h;const sec=['paths','certificate','schools'].includes(h);if(sec)m='home';
+function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}if(top){S.au='';if(h.startsWith('aud-')){Object.assign(S,{au:h.slice(4),chip:'all',q:'',lv:[],pr:'',pg:1})}}if(h.startsWith('aud-'))h='courses';let m=h;const sec=['certificate','schools'].includes(h);if(sec)m='home';
  const id=m.startsWith('course-')?m.slice(7):null;if(id&&!by[id])m='home';
  app.classList.toggle('has-bar',!!id);app.classList.toggle('nobit',/^(cart|checkout|pay|done|order|seats|invite)/.test(m));
  app.classList.toggle('isad',m.startsWith('ad-'));view.innerHTML=m.startsWith('ad-')?admin(m):m==='dossier'&&$('#dossier')?$('#dossier').innerHTML:header(sec?h:id?'courses':/^cert/.test(m)?'my':m)+(id&&by[id]?detail(id):m==='courses'?listing():m==='my'?my():shop(m)||home())+(id?'':'')+footer();

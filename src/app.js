@@ -33,10 +33,10 @@ const by=Object.fromEntries([...REAL,...FAKE].map(c=>[c.id,c]));
 
 // Biên tập nội dung (cấu hình tĩnh ở frontend/CMS, không cần API mới)
 const G=[
- {id:'n4',name:'Tìm và kiểm chứng thông tin',goal:'Tìm thông tin đáng tin cậy',sub:'Tài liệu kỹ thuật, video hướng dẫn, tin tuyển dụng',ic:'search'},
- {id:'n5',name:'Phối hợp trực tuyến',goal:'Làm việc nhóm từ xa chuyên nghiệp',sub:'Họp trực tuyến, nhóm chat, bảng công việc, CV số',ic:'users'},
- {id:'n7',name:'Ứng dụng AI',goal:'Dùng AI đúng cách khi học và làm',sub:'Viết câu lệnh, kiểm tra kết quả, bảo vệ dữ liệu',ic:'bulb'},
- {id:'n9',name:'Tự động hóa',goal:'Bớt thời gian cho việc lặp lại',sub:'Biểu mẫu, bảng tính, luồng tự động không cần lập trình',ic:'clock'}];
+ {id:'n4',name:'Tìm và kiểm chứng thông tin'},
+ {id:'n5',name:'Phối hợp trực tuyến'},
+ {id:'n7',name:'Ứng dụng AI'},
+ {id:'n9',name:'Tự động hóa'}];
 const grp=id=>G.find(g=>g.id===by[id].g)?.name||'Kỹ năng khác';
 // Thứ tự gợi ý khóa tiếp theo do Admin sắp, dữ liệu mẫu.
 const NX=[['n4','n5'],['n7','n9']];
@@ -77,10 +77,8 @@ const footer=()=>`<div class="bit"><button data-a="bit" aria-label="Mở Gia sư
 <div><h2 class="t">Mạng xã hội</h2><div class="so"><a href="https://www.facebook.com/sotatekeducation" aria-label="Facebook">${ic('fb')}</a><a href="https://www.linkedin.com/company/sotatek-education" aria-label="LinkedIn">${ic('li')}</a><a href="https://www.instagram.com/sotatek.education" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="${IG}"/></svg></a></div></div></div>
 <div class="bt row sp c m"><span>© Bản quyền 2026 SotaTekEdu | Bảo lưu mọi quyền.</span><span class="row" style="gap:8px"><b class="bdg">PROTECTED</b><b class="bdg d">DMCA</b></span></div></div></footer>`;
 
-const gl=g=>{const L=cat().filter(c=>c.g===g.id);return L.length===1?'course-'+L[0].id:'cat-'+g.id};
 function home(){const L=cat().filter(c=>S.tab==='all'?c.g!=='other'&&!(S.many&&!c.fake):c.g===S.tab).slice(0,S.many?8:4);return `<section class="lh" data-k="RECOMPOSE · Hero Năng lực số"><div class="lw"><div class="lt"><p class="eye">SotaTek Education · Năng lực số</p><h1>Làm chủ công cụ số, <em>tự tin hơn trong công việc</em></h1><p>Học tìm thông tin đáng tin cậy, làm việc nhóm từ xa, dùng AI đúng cách và tự động hóa việc lặp lại.</p><div class="row"><a class="b L pri" href="#courses">Khám phá Năng lực số ${ic('arrow')}</a><a class="b L ond" href="#schools">Mua cho tổ chức</a></div></div>
 <div class="lv" aria-hidden="true"><div class="br"><u></u><img src="${A.herod}" alt=""></div><img class="ce" src="${A.cert}" alt=""><img class="ph" src="${A.herom}" alt=""><i></i><i></i><i></i><i></i><i></i></div></div></section><div class="w">
-<section class="goal" data-k="RECOMPOSE · Chọn mục tiêu"><h2>Bạn muốn làm tốt việc gì?</h2><div>${G.map(g=>`<a class="gr" href="#${gl(g)}"><span class="ic">${ic(g.ic)}</span><span><b class="t" style="display:block">${g.goal}</b><span class="m c">${g.sub}</span></span>${ic('right')}</a>`).join('')}</div></section>
 ${S.many?`<section class="sec"><p class="ov">Nổi bật</p><h2 class="dsp">Khóa học nổi bật</h2><div class="grid sl" style="margin-top:20px">${REAL.filter(c=>c.g!=='other').map(c=>card(c)).join('')}</div></section>`:''}${AU.map(a=>`<section class="sec aud"><div class="row sp"><h2>Khóa học dành cho ${a.name[0].toLowerCase()+a.name.slice(1)}</h2><a class="lk" href="#aud-${a.id}" aria-label="Xem thêm khóa học dành cho ${a.name[0].toLowerCase()+a.name.slice(1)}">Xem thêm ${ic('right','s')}</a></div><div class="grid sl">${a.c.map(i=>card(by[i])).join('')}</div></section>`).join('')}<section class="sec"><p class="ov">Danh mục</p><h2 class="dsp">Khám phá khóa học</h2>
 <div class="tabs" role="tablist" aria-label="Nhóm năng lực" data-k="RECONFIGURE · Category tabs">${[['all','Tất cả'],...G.map(g=>[g.id,g.name])].map(([i,t])=>`<button role="tab" data-tab="${i}" aria-selected="${S.tab===i}">${t}</button>`).join('')}</div>
 <div class="${L.length>1?'grid sl':''}">${L.length>1?L.map(c=>card(c)).join(''):L.map(wide).join('')}</div><div style="text-align:right;margin-top:8px"><a class="lk" href="#courses">Tất cả khóa học ${ic('right','s')}</a></div></section>
@@ -148,7 +146,7 @@ function setLogin(v){S.login=v;if(!v){S.carts={cn:[],tc:[]};S.orders=[];S.seats=
 
 let page='',io;
 /*SHOP*/
-function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}if(top){S.au='';if(h.startsWith('aud-')){Object.assign(S,{au:h.slice(4),chip:'all',q:'',lv:[],pr:'',pg:1})}}if(h.startsWith('aud-'))h='courses';let m=h;const sec=['paths','certificate','schools'].includes(h);if(sec)m='home';
+function render(top){let h=location.hash.slice(1)||'home';if(h.startsWith('cat-')){S.chip=h.slice(4);S.pg=1;S.q='';h='courses'}if(top){S.au='';if(h.startsWith('aud-')){Object.assign(S,{au:h.slice(4),chip:'all',q:'',lv:[],pr:'',pg:1})}}if(h.startsWith('aud-'))h='courses';let m=h;const sec=['certificate','schools'].includes(h);if(sec)m='home';
  const id=m.startsWith('course-')?m.slice(7):null;if(id&&!by[id])m='home';
  app.classList.toggle('has-bar',!!id);app.classList.toggle('nobit',/^(cart|checkout|pay|done|order|seats|invite)/.test(m));
  app.classList.toggle('isad',m.startsWith('ad-'));view.innerHTML=m.startsWith('ad-')?admin(m):m==='dossier'&&$('#dossier')?$('#dossier').innerHTML:header(sec?h:id?'courses':/^cert/.test(m)?'my':m)+(id&&by[id]?detail(id):m==='courses'?listing():m==='my'?my():shop(m)||home())+(id?'':'')+footer();

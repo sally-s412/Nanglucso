@@ -66,7 +66,7 @@
 <div class="cmp"><figure><img src="/*ASIS_HOME*/" alt="Trang chủ hiện tại của tenant"><figcaption>AS-IS: trang chủ tenant, chụp 23/12/2026</figcaption></figure><figure><img src="/*TOBE_HOME*/" alt="Trang chủ đề xuất"><figcaption>TO-BE: trang chủ đề xuất, cùng tỷ lệ khung nhìn</figcaption></figure></div>
 <div class="sc"><table><tr><th>Khu vực</th><th>AS-IS (đã kiểm chứng trên site)</th><th>TO-BE</th><th>Lý do</th></tr>
 <tr><td>Nhận diện</td><td>Logo SotaTek Edu, tiêu đề “State of the art Technology Education”. Chữ trên trang chủ trùng với LMS gốc, trừ danh mục và khóa học</td><td>Logo kèm tên “Năng lực số”, thông điệp riêng</td><td>Người học không nhận ra đây là chương trình khác</td></tr>
-<tr><td>Hero</td><td>Hai thẻ ngang hàng, một thẻ dẫn sang AI Career</td><td>Một hero tràn chiều ngang, ngay bên dưới là bốn mục tiêu dẫn thẳng tới khóa</td><td>Còn một việc chính. AI Career chuyển xuống footer</td></tr>
+<tr><td>Hero</td><td>Hai thẻ ngang hàng, một thẻ dẫn sang AI Career</td><td>Một hero tràn chiều ngang, nút chính dẫn tới danh sách khóa học</td><td>Còn một việc chính. AI Career chuyển xuống footer</td></tr>
 <tr><td>Danh mục</td><td>Hai tab “Tất cả” và “Năng lực số” cho cùng kết quả</td><td>Bốn nhóm năng lực</td><td>Tab hiện tại không giúp lọc</td></tr>
 <tr><td>Thẻ khóa học</td><td>“0.0 (0) · 0 học viên”, tên có tiền tố “N5_”</td><td>Ẩn số 0, hiện nhóm, số phần, trình độ. Bỏ tiền tố</td><td>Số 0 làm giảm niềm tin</td></tr>
 <tr><td>Danh sách</td><td>Tiêu đề và lưới thẻ, không có bộ lọc</td><td>Chip nhóm, tìm không dấu, sắp xếp, trạng thái rỗng</td><td>Tìm được theo việc cần làm</td></tr>
@@ -93,7 +93,6 @@
 <tr><td>Logo Năng lực số ở header, footer, admin</td><td><span class="k" data-k="RECONFIGURE">RECONFIGURE</span></td><td><code>297:2072</code></td><td>Tải hai file vào trường <code>logo</code>, <code>logoDark</code> của tenant. Các tenant khác giữ logo của họ</td></tr>
 <tr><td>Button, Chip, Input, Theme toggle, Tag, Tabs</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>297:2096</code> <code>297:2186</code> <code>297:2215</code> <code>297:2229</code></td><td>Chip và ô tìm kiếm cao 44px ở danh sách để dễ chạm</td></tr>
 <tr><td>Hero</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>474:153193</code></td><td>Một thẻ thay vì hai, nội dung riêng</td></tr>
-<tr><td>Chọn mục tiêu</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td>Card, Icon</td><td>Danh sách liên kết biên tập tay</td></tr>
 <tr><td>Category tabs</td><td><span class="k" data-k="RECONFIGURE">RECONFIGURE</span></td><td>Home <code>442:49205</code></td><td>Tạo 4 danh mục trong trang quản trị</td></tr>
 <tr><td>Course card dọc</td><td><span class="k" data-k="REUSE">REUSE</span></td><td><code>474:152851</code></td><td>Quy tắc hiển thị: ẩn đánh giá khi bằng 0</td></tr>
 <tr><td>Khối chứng chỉ</td><td><span class="k" data-k="RECOMPOSE">RECOMPOSE</span></td><td>Card, mẫu <code>1188:80</code></td><td>Nội dung tĩnh</td></tr>
@@ -124,7 +123,7 @@
 <h2 id="d6">Có sẵn hay cần làm</h2>
 <div class="sc"><table><tr><th>Mức</th><th>Hạng mục</th></tr>
 <tr><td><b>Đã có, chỉ cần cấu hình</b></td><td>Logo tenant, danh mục khóa học, tên khóa, trạng thái chứng chỉ, giao diện sáng tối, song ngữ, đăng nhập Keycloak</td></tr>
-<tr><td><b>Chỉ sửa frontend</b></td><td>Hero, mục tiêu, lộ trình biên tập tay, hiển thị <code>keywords</code> thành mục tiêu học tập, ẩn số 0, chip và sắp xếp, khóa liên quan theo danh mục hoặc theo cặp</td></tr>
+<tr><td><b>Chỉ sửa frontend</b></td><td>Hero, hiển thị <code>keywords</code> thành mục tiêu học tập, ẩn số 0, chip và sắp xếp, khóa liên quan theo danh mục hoặc theo cặp</td></tr>
 <tr><td><b>Cần xác nhận với đội LMS</b></td><td>Sự kiện hoàn thành khóa, thông tin giảng viên, thời lượng (đang để trống), nơi nhập nội dung riêng theo tenant</td></tr>
 <tr><td><b>Phải làm mới</b></td><td>Đơn hàng, xác nhận thanh toán, suất học, lời mời và mã kích hoạt. Xem bảng ở mục Luồng mua</td></tr>
 <tr><td><b>Để sau</b></td><td>Cổng trực tuyến, hóa đơn điện tử tự động, lộ trình tự động, gợi ý bằng AI, bài tự đánh giá năng lực</td></tr></table></div>
